@@ -11,3 +11,5 @@ build/
 # Mengabaikan folder mobile yang tidak perlu
 .dart_tool/
 .packages
+
+backend/config/serviceAccountKey.json
