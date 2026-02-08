@@ -1,0 +1,13 @@
+# Mengabaikan node_modules di semua folder
+node_modules/
+
+# Mengabaikan file env rahasia
+.env
+
+# Mengabaikan folder build/dist
+dist/
+build/
+
+# Mengabaikan folder mobile yang tidak perlu
+.dart_tool/
+.packages

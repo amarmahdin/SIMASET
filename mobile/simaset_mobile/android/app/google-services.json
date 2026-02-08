@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1088279229004",
+    "project_id": "simaset-ba9df",
+    "storage_bucket": "simaset-ba9df.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1088279229004:android:d343a6f613d3ebe32d3ae9",
+        "android_client_info": {
+          "package_name": "com.example.simaset_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCgyUKLqP9mhz9h5a-w9zHEmyab0mlXwF4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,707 @@
+import React, { useState, useEffect, useMemo, useRef } from "react";
+import { apiUrl } from "../utils/apiBase";
+import Layout from "./Layout";
+import { FaEdit, FaEye, FaTrash, FaPlus, FaChevronLeft, FaChevronRight, FaSearch, FaFilter, FaSort } from "react-icons/fa";
+import { useNavigate } from "react-router-dom";
+import { useSelector } from "react-redux";
+import { hasPermission } from "../utils/permissions";
+import ConfirmModal from "../components/ConfirmModal";
+
+
+const Mobils = () => {
+  const navigate = useNavigate();
+  const { permissions, role } = useSelector((state) => state.auth);
+  const [mobils, setMobils] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
+  const [itemsPerPage, setItemsPerPage] = useState(5);
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [dropdownDirection, setDropdownDirection] = useState('below');
+  const dropdownRef = useRef(null);
+
+  const [statusFilter, setStatusFilter] = useState('Semua');
+  const [isFilterDropdownOpen, setIsFilterDropdownOpen] = useState(false);
+  const filterDropdownRef = useRef(null);
+
+  const [sortField, setSortField] = useState(null);
+  const [sortDirection, setSortDirection] = useState('asc');
+
+  // State untuk ConfirmModal
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [selectedMobil, setSelectedMobil] = useState(null);
+  const [deleteLoading, setDeleteLoading] = useState(false);
+
+  useEffect(() => {
+    fetchMobils();
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setIsDropdownOpen(false);
+      }
+    };
+
+    if (isDropdownOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isDropdownOpen]);
+
+  useEffect(() => {
+    const handleFilterClickOutside = (event) => {
+      if (filterDropdownRef.current && !filterDropdownRef.current.contains(event.target)) {
+        setIsFilterDropdownOpen(false);
+      }
+    };
+
+    if (isFilterDropdownOpen) {
+      document.addEventListener('mousedown', handleFilterClickOutside);
+    } else {
+      document.removeEventListener('mousedown', handleFilterClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener('mousedown', handleFilterClickOutside);
+    };
+  }, [isFilterDropdownOpen]);
+
+  const fetchMobils = async () => {
+    try {
+      setLoading(true);
+      const response = await fetch(apiUrl("/mobils"), {
+        credentials: "include",
+      });
+      if (!response.ok) {
+        throw new Error("Failed to fetch mobils");
+      }
+      const data = await response.json();
+      setMobils(data);
+    } catch (err) {
+      setError(err.message);
+      console.error("Error fetching mobils:", err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const filteredMobils = useMemo(() => {
+    let searchFiltered = mobils.filter(mobil =>
+      mobil.nama?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      mobil.no_polisi?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      mobil.merk?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      mobil.tipe?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      mobil.tahun?.toString().includes(searchQuery.toLowerCase())
+    );
+
+    if (statusFilter === 'Semua') {
+      // No additional filtering
+    } else if (statusFilter === 'Available') {
+      searchFiltered = searchFiltered.filter(mobil =>
+        mobil.status === 'Available'
+      );
+    } else if (statusFilter === 'In Use') {
+      searchFiltered = searchFiltered.filter(mobil =>
+        mobil.status === 'In Use'
+      );
+    } else if (statusFilter === 'Maintenance') {
+      searchFiltered = searchFiltered.filter(mobil =>
+        mobil.status === 'Maintenance'
+      );
+    }
+
+    // Apply sorting
+    if (sortField && sortField !== 'no') {
+      searchFiltered = [...searchFiltered].sort((a, b) => {
+        let aValue = a[sortField] || '';
+        let bValue = b[sortField] || '';
+
+        // Handle different data types
+        if (sortField === 'kapasitas_kursi' || sortField === 'tahun') {
+          aValue = parseInt(aValue) || 0;
+          bValue = parseInt(bValue) || 0;
+        } else {
+          aValue = aValue.toString().toLowerCase();
+          bValue = bValue.toString().toLowerCase();
+        }
+
+        if (sortDirection === 'asc') {
+          return aValue > bValue ? 1 : aValue < bValue ? -1 : 0;
+        } else {
+          return aValue < bValue ? 1 : aValue > bValue ? -1 : 0;
+        }
+      });
+    } else if (!sortField) {
+      // Default: Sort by createdAt DESC (newest first) or UUID DESC as fallback
+      searchFiltered = [...searchFiltered].sort((a, b) => {
+        if (a.createdAt && b.createdAt) {
+          // Sort by createdAt descending (newest first)
+          return new Date(b.createdAt) - new Date(a.createdAt);
+        } else if (a.uuid && b.uuid) {
+          // Fallback: Sort by UUID descending (newer UUIDs are typically larger)
+          return b.uuid.localeCompare(a.uuid);
+        }
+        return 0;
+      });
+    }
+
+    // Sorting for 'no' column is handled by reversing the array
+    if (sortField === 'no') {
+      if (sortDirection === 'desc') {
+        searchFiltered = [...searchFiltered].reverse();
+      }
+      // For 'asc', keep the original order (no action needed)
+    }
+
+    return searchFiltered;
+  }, [mobils, searchQuery, statusFilter, sortField, sortDirection]);
+
+  const totalPages = Math.ceil(filteredMobils.length / itemsPerPage);
+
+  const paginatedMobils = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    return filteredMobils.slice(startIndex, startIndex + itemsPerPage);
+  }, [filteredMobils, currentPage, itemsPerPage]);
+
+  const handlePageChange = (page) => {
+    setCurrentPage(page);
+  };
+
+  const handlePrevPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+    }
+  };
+
+  const handleNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+    }
+  };
+
+  const handleSearchChange = (e) => {
+    setSearchQuery(e.target.value);
+    setCurrentPage(1);
+  };
+
+  const handleToggleDropdown = () => {
+    if (!isDropdownOpen) {
+      const rect = dropdownRef.current.getBoundingClientRect();
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const estimatedDropdownHeight = 200;
+
+      if (spaceBelow < estimatedDropdownHeight) {
+        setDropdownDirection('above');
+      } else {
+        setDropdownDirection('below');
+      }
+    }
+    setIsDropdownOpen(!isDropdownOpen);
+  };
+
+  const handleItemsPerPageChange = (value) => {
+    setItemsPerPage(Number(value));
+    setCurrentPage(1);
+    setIsDropdownOpen(false);
+  };
+
+  const handleStatusFilterChange = (value) => {
+    setStatusFilter(value);
+    setCurrentPage(1);
+    setIsFilterDropdownOpen(false);
+  };
+
+  const handleToggleFilterDropdown = () => {
+    setIsFilterDropdownOpen(!isFilterDropdownOpen);
+  };
+
+  const handleEdit = (mobilUuid) => {
+    navigate(`/mobils/edit/${mobilUuid}`);
+  };
+
+  const handleDetail = (mobilUuid) => {
+    navigate(`/mobils/detail/${mobilUuid}`);
+  };
+
+  const handleDelete = (mobilUuid) => {
+    const mobil = mobils.find(m => m.uuid === mobilUuid);
+    setSelectedMobil(mobil);
+    setShowDeleteModal(true);
+  };
+
+  const confirmDelete = async () => {
+    if (!selectedMobil) return;
+    
+    setDeleteLoading(true);
+    try {
+      const response = await fetch(apiUrl(`/mobils/${selectedMobil.uuid}`), {
+        method: "DELETE",
+        credentials: "include",
+      });
+      if (!response.ok) {
+        const errorData = await response.json();
+        const errorMessage = errorData.msg || "Failed to delete mobil";
+        alert(errorMessage);
+        return;
+      }
+      setShowDeleteModal(false);
+      setSelectedMobil(null);
+      fetchMobils();
+    } catch (err) {
+      console.error("Error deleting mobil:", err);
+      alert("Terjadi kesalahan saat menghapus mobil. Pastikan mobil tidak memiliki data terkait.");
+      setShowDeleteModal(false);
+      setSelectedMobil(null);
+    } finally {
+      setDeleteLoading(false);
+    }
+  };
+
+  const handleSort = (field) => {
+    if (sortField === field) {
+      setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortField(field);
+      setSortDirection('asc');
+    }
+    setCurrentPage(1);
+  };
+
+  if (!hasPermission(permissions, 'view cars', role)) {
+    return (
+      <Layout>
+        <div className="bg-white rounded-[8px] min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <h1 className="text-2xl font-bold text-gray-800 mb-4">Akses Ditolak</h1>
+            <p className="text-gray-600">Anda tidak memiliki izin untuk mengakses halaman ini.</p>
+          </div>
+        </div>
+      </Layout>
+    );
+  }
+
+  return (
+    <Layout>
+      <div className="bg-white rounded-[8px] min-h-screen">
+        <div className="flex">
+          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            Data Mobil
+          </h1>
+        </div>
+        <h1 className="text-[#9C9C9C] ml-4 mt-1">
+          Data Mobil Sistem
+        </h1>
+
+        <div className="p-4 mt-2">
+          <div className="mb-4 flex flex-col sm:flex-row sm:items-center space-y-4 sm:space-y-0 sm:space-x-4">
+            <div className="relative">
+              <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Cari mobil..."
+                value={searchQuery}
+                onChange={handleSearchChange}
+                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+              />
+            </div>
+            <div className="relative" ref={filterDropdownRef}>
+              <button
+                onClick={handleToggleFilterDropdown}
+                className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent bg-white w-full sm:w-auto"
+              >
+                <FaFilter className="mr-1 text-[#2671D9] text-sm" />
+                {statusFilter === 'Semua' ? 'Filter' : statusFilter}
+              </button>
+              {isFilterDropdownOpen && (
+                <div className="absolute left-0 mt-1 bg-white border border-gray-300 rounded-md shadow-lg z-10 w-full sm:w-auto">
+                  {['Semua', 'Available', 'In Use', 'Maintenance'].map((option) => (
+                    <button
+                      key={option}
+                      onClick={() => handleStatusFilterChange(option)}
+                      className={`w-full text-left px-3 py-2 text-sm hover:bg-[#2671D9] hover:text-white ${option === statusFilter ? 'bg-[#2671D9] text-white' : 'text-gray-700'}`}
+                    >
+                      {option}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+            <div className="ml-auto mr-4 sm:ml-auto sm:mr-4">
+              {hasPermission(permissions, 'create car', role) && (
+                <button
+                  onClick={() => navigate("/mobils/add")}
+                  className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center w-full sm:w-auto"
+                >
+                  <strong className="mr-1 font-bold text-base">+</strong>
+                  Tambah
+                </button>
+              )}
+            </div>
+          </div>
+
+          {loading && (
+            <div className="text-center py-8">
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <p className="mt-2 text-gray-600">Memuat data...</p>
+            </div>
+          )}
+
+          {error && (
+            <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded mb-4">
+              Error: {error}
+            </div>
+          )}
+
+          {!loading && !error && (
+            <div className="w-full max-w-[1200px]">
+              <div className="overflow-x-auto rounded-lg">
+                <table className="w-full bg-white border border-gray-200">
+                  <thead>
+                    <tr className="bg-gray-100">
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <button
+                          onClick={() => handleSort('no')}
+                          className="flex items-center hover:text-gray-700 cursor-pointer select-none"
+                        >
+                          NO
+                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                        </button>
+                      </th>
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <button
+                          onClick={() => handleSort('no_polisi')}
+                          className="flex items-center hover:text-gray-700 cursor-pointer"
+                        >
+                          NOMOR POLISI
+                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                        </button>
+                      </th>
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <button
+                          onClick={() => handleSort('nama')}
+                          className="flex items-center hover:text-gray-700 cursor-pointer"
+                        >
+                          NAMA
+                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                        </button>
+                      </th>
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <button
+                          onClick={() => handleSort('tipe')}
+                          className="flex items-center hover:text-gray-700 cursor-pointer"
+                        >
+                          TIPE
+                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                        </button>
+                      </th>
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <button
+                          onClick={() => handleSort('tahun')}
+                          className="flex items-center hover:text-gray-700 cursor-pointer"
+                        >
+                          TAHUN
+                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                        </button>
+                      </th>
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        <button
+                          onClick={() => handleSort('status')}
+                          className="flex items-center hover:text-gray-700 cursor-pointer"
+                        >
+                          STATUS
+                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                        </button>
+                      </th>
+                      <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                        AKSI
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody className="bg-white divide-y divide-gray-200">
+                    {paginatedMobils.map((mobil, index) => (
+                      <tr
+                        key={mobil.uuid || `mobil-${index}`}
+                        className="hover:bg-gray-50"
+                      >
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                          {(currentPage - 1) * itemsPerPage + index + 1}
+                        </td>
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                          {mobil.no_polisi || "-"}
+                        </td>
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                          {mobil.nama || "-"}
+                        </td>
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                          {mobil.tipe || "-"}
+                        </td>
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                          {mobil.tahun || "-"}
+                        </td>
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-xs sm:text-sm text-gray-900">
+                          <span
+                            className={`px-2 py-1 rounded-full text-xs font-semibold ${
+                              mobil.status === "Available"
+                                ? "bg-[#E2FCF3] border border-[#8ADFC3] text-[#0EA976]"
+                                : mobil.status === "In Use"
+                                ? "bg-orange-100 text-orange-800"
+                                : mobil.status === "Maintenance"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-gray-100 text-gray-800"
+                            }`}
+                          >
+                            {mobil.status || "-"}
+                          </span>
+                        </td>
+                        <td className="py-3 sm:py-4 px-2 sm:px-4 whitespace-nowrap text-sm font-medium">
+                          <div className="flex space-x-2 items-center">
+                            {hasPermission(permissions, 'show car', role) && (
+                              <button
+                                onClick={() => handleDetail(mobil.uuid)}
+                                className="text-blue-600 hover:text-blue-900 p-1 cursor-pointer"
+                                title="Detail"
+                              >
+                                <FaEye />
+                              </button>
+                            )}
+                            {hasPermission(permissions, 'edit car', role) && (
+                              <button
+                                onClick={() => handleEdit(mobil.uuid)}
+                                className="text-green-600 hover:text-green-900 p-1 cursor-pointer"
+                                title="Edit" 
+                              >
+                                <FaEdit />
+                              </button>
+                            )}
+                            {hasPermission(permissions, 'delete car', role) && (
+                              <button
+                                onClick={() => handleDelete(mobil.uuid)}
+                                className="text-red-600 hover:text-red-900 p-1 cursor-pointer"
+                                title="Hapus"
+                              >
+                                <FaTrash />
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+                {filteredMobils.length > 0 && (
+                <div className="flex items-center justify-between gap-3 mt-4 px-4 py-3 bg-white border-t border-gray-200">
+                  <div className="flex items-center space-x-2 flex-nowrap">
+                    <div className="text-sm text-gray-700 flex items-center space-x-2">
+                      <span>Menampilkan</span>
+                      <div className="relative inline-block" ref={dropdownRef}>
+                        <button
+                          type="button"
+                          onClick={handleToggleDropdown}
+                          className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                        >
+                          {itemsPerPage}
+                          <svg
+                            className={`w-3 h-4 ml-1 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
+                          >
+                            <path
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                              strokeWidth={2}
+                              d="M19 9l-7 7-7-7"
+                            />
+                          </svg>
+                        </button>
+                        {isDropdownOpen && (
+                          <div
+                            className={`absolute left-0 bg-white border border-[#E5E7E9] rounded-b-lg shadow-lg z-10 min-w-[45px] ${
+                              dropdownDirection === 'below' ? 'top-full mt-1' : 'bottom-full mb-1'
+                            }`}
+                          >
+                            {[5, 7, 10].map((option) => (
+                              <button
+                                key={option}
+                                type="button"
+                                onClick={() => handleItemsPerPageChange(option)}
+                                className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                                  option === itemsPerPage ? 'bg-[#2671D9] text-white' : ''
+                                }`}
+                              >
+                                {option}
+                              </button>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <span>
+                        dari <span className="font-bold">{filteredMobils.length}</span> Data
+                      </span>
+                    </div>
+                  </div>
+                  <div className="max-w-full overflow-x-auto flex-shrink-0">
+                  <nav className="relative z-0 inline-flex rounded-md space-x-1 text-[14px]">
+                     <button
+                       onClick={handlePrevPage}
+                       disabled={currentPage === 1}
+                       className="relative inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                     >
+                       <span className="sr-only">Previous</span>
+                       <FaChevronLeft className="h-4 w-4" />
+                     </button>
+                     {totalPages <= 5 ? (
+                       Array.from({ length: totalPages }, (_, i) => (
+                         <button
+                           key={i + 1}
+                           onClick={() => handlePageChange(i + 1)}
+                           className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
+                             currentPage === i + 1
+                               ? "z-10 rounded-md bg-[#2671D9] text-white"
+                               : "text-gray-500 hover:bg-gray-50"
+                           }`}
+                         >
+                           {i + 1}
+                         </button>
+                       ))
+                     ) : (
+                       <>
+                         {currentPage <= 3 ? (
+                           <>
+                             {Array.from({ length: 5 }, (_, i) => (
+                               <button
+                                 key={i + 1}
+                                 onClick={() => handlePageChange(i + 1)}
+                                 className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
+                                   currentPage === i + 1
+                                     ? "z-10 bg-[#2671D9] text-white"
+                                     : "text-gray-500 hover:bg-gray-50"
+                                 }`}
+                               >
+                                 {i + 1}
+                               </button>
+                             ))}
+                             <span className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500">...</span>
+                             <button
+                               onClick={() => handlePageChange(totalPages)}
+                               className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-r-md cursor-pointer"
+                             >
+                               {totalPages}
+                             </button>
+                           </>
+                         ) : currentPage >= totalPages - 2 ? (
+                           <>
+                             <button
+                               onClick={() => handlePageChange(1)}
+                               className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-l-md cursor-pointer"
+                             >
+                               1
+                             </button>
+                             <span className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500">...</span>
+                             {Array.from({ length: 5 }, (_, i) => {
+                               const page = totalPages - 4 + i;
+                               return (
+                                 <button
+                                   key={page}
+                                   onClick={() => handlePageChange(page)}
+                                   className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
+                                     currentPage === page
+                                       ? "z-10 bg-[#2671D9] text-white"
+                                       : "text-gray-500 hover:bg-gray-50"
+                                   }`}
+                                 >
+                                   {page}
+                                 </button>
+                               );
+                             })}
+                           </>
+                         ) : (
+                           <>
+                             <button
+                               onClick={() => handlePageChange(1)}
+                               className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-l-md cursor-pointer"
+                             >
+                               1
+                             </button>
+                             <span className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500">...</span>
+                             {Array.from({ length: 3 }, (_, i) => {
+                               const page = currentPage - 1 + i;
+                               return (
+                                 <button
+                                   key={page}
+                                   onClick={() => handlePageChange(page)}
+                                   className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
+                                     currentPage === page
+                                       ? "z-10 bg-[#2671D9] text-white"
+                                       : "text-gray-500 hover:bg-gray-50"
+                                   }`}
+                                 >
+                                   {page}
+                                 </button>
+                               );
+                             })}
+                             <span className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500">...</span>
+                             <button
+                               onClick={() => handlePageChange(totalPages)}
+                               className="hidden sm:inline-flex items-center px-3 py-2 text-sm font-medium text-gray-500 hover:bg-gray-50 rounded-r-md cursor-pointer"
+                             >
+                               {totalPages}
+                             </button>
+                           </>
+                         )}
+                       </>
+                     )}
+                     <button
+                       onClick={handleNextPage}
+                       disabled={currentPage === totalPages}
+                       className="relative inline-flex items-center px-3 py-2 text-sm font-medium rounded-r-md text-gray-500 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                     >
+                       <span className="sr-only">Next</span>
+                       <FaChevronRight className="h-4 w-4" />
+                     </button>
+                   </nav>
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+
+          {!loading && !error && filteredMobils.length === 0 && (
+            <div className="text-center py-8 text-gray-500">
+              Tidak Ada Data
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ConfirmModal untuk Delete Mobil */}
+      <ConfirmModal
+        isOpen={showDeleteModal}
+        onClose={() => {
+          setShowDeleteModal(false);
+          setSelectedMobil(null);
+        }}
+        onConfirm={confirmDelete}
+        title="Hapus Mobil"
+        message={`Apakah Anda yakin ingin menghapus mobil "${selectedMobil?.nama || 'Unknown'}"? Tindakan ini tidak dapat dibatalkan dan akan menghapus semua data terkait mobil ini.`}
+        type="danger"
+        action="delete"
+        confirmText="Hapus"
+        cancelText="Batal"
+        loading={deleteLoading}
+      />
+    </Layout>
+  );
+};
+
+export default Mobils;

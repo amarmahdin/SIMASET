@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+/* Pastikan input date/datetime tidak melebihi lebar container */
+input[type="date"],
+input[type="datetime-local"] {
+  max-width: 100%;
+}
+
+select.users-select option {
+  background-color: #f3f4f6 !important;
+  color: #374151 !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 0.375rem !important;
+  padding: 8px 12px !important;
+  margin: 1px 0 !important;
+  box-shadow: 0 1px 0 #d1d5db inset !important;
+}
+
+select.users-select option:hover,
+select.users-select option:focus {
+  background-color: #3b82f6 !important;
+  color: white !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 1px 0 #2563eb inset !important;
+}

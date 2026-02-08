@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/assets/logo.jpg" />
+    <link rel="apple-touch-icon" href="/assets/logo.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simaset PT Malaka Utama</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    <script>
+      // Suppress browser extension errors (password managers, autofill, etc.)
+      window.addEventListener('error', function(e) {
+        // Suppress errors from browser extensions
+        if (e.message && (
+          e.message.includes('message channel closed') ||
+          e.message.includes('listener indicated an asynchronous response') ||
+          e.message.includes('Extension context invalidated')
+        )) {
+          e.preventDefault();
+          return false;
+        }
+      }, true);
+      
+      // Suppress unhandled promise rejections from extensions
+      window.addEventListener('unhandledrejection', function(e) {
+        if (e.reason && (
+          e.reason.message && (
+            e.reason.message.includes('message channel closed') ||
+            e.reason.message.includes('listener indicated an asynchronous response') ||
+            e.reason.message.includes('Extension context invalidated')
+          )
+        )) {
+          e.preventDefault();
+        }
+      });
+    </script>
+  </body>
+</html>
