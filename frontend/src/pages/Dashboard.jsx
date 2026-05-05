@@ -299,7 +299,7 @@ const Dashboard = () => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9] mb-4"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F] mb-4"></div>
             <p className="text-gray-600">
               {role === "Employee"
                 ? "Mengalihkan ke Dashboard Employee..."
@@ -321,8 +321,7 @@ const Dashboard = () => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex">
-          <div className="ml-4 mt-5 w-1.5 h-7 bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Dashboard
           </h1>
         </div>

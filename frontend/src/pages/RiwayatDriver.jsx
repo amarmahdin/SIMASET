@@ -1,4 +1,4 @@
-﻿import React, {
+import React, {
   useState,
   useEffect,
   useMemo,
@@ -389,8 +389,7 @@ const RiwayatDriver = () => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex">
-          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Riwayat Driver
           </h1>
         </div>
@@ -408,15 +407,15 @@ const RiwayatDriver = () => {
                   placeholder="Cari riwayat perjalanan..."
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                  className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
                 />
               </div>
               <div className="relative">
                 <button
                   onClick={() => setShowDateFilter(!showDateFilter)}
-                  className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent bg-white w-full sm:w-auto"
+                  className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent bg-white w-full sm:w-auto"
                 >
-                  <FaFilter className="mr-1 text-[#2671D9] text-sm" />
+                  <FaFilter className="mr-1 text-[#39AD1F] text-sm" />
                   Filter Tanggal
                 </button>
               </div>
@@ -426,7 +425,7 @@ const RiwayatDriver = () => {
                     type="date"
                     value={startDate}
                     onChange={(e) => setStartDate(e.target.value)}
-                    className="text-sm px-3 py-[9px] border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent bg-white w-full sm:w-auto"
+                    className="text-sm px-3 py-[9px] border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent bg-white w-full sm:w-auto"
                     placeholder="Dari Tanggal"
                   />
                   <span className="text-gray-500 hidden sm:inline">-</span>
@@ -434,7 +433,7 @@ const RiwayatDriver = () => {
                     type="date"
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="text-sm px-3 py-[9px] border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent bg-white w-full sm:w-auto"
+                    className="text-sm px-3 py-[9px] border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent bg-white w-full sm:w-auto"
                     placeholder="Sampai Tanggal"
                   />
                   {(startDate || endDate) && (
@@ -455,7 +454,7 @@ const RiwayatDriver = () => {
             <div className="relative" ref={exportDropdownRef}>
               <button
                 onClick={() => setIsExportDropdownOpen(!isExportDropdownOpen)}
-                className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center justify-center cursor-pointer"
+                className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 rounded-lg flex items-center justify-center cursor-pointer"
               >
                 <FaFileExcel className="mr-2" />
                 Export
@@ -484,7 +483,7 @@ const RiwayatDriver = () => {
 
           {loading && (
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
               <p className="mt-2 text-gray-600">Memuat data...</p>
             </div>
           )}
@@ -509,7 +508,7 @@ const RiwayatDriver = () => {
                           NO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -521,7 +520,7 @@ const RiwayatDriver = () => {
                           PEMINJAM
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -533,7 +532,7 @@ const RiwayatDriver = () => {
                           NOMOR POLISI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -545,7 +544,7 @@ const RiwayatDriver = () => {
                           TUJUAN
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -557,7 +556,7 @@ const RiwayatDriver = () => {
                           TANGGAL PINJAM
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -569,7 +568,7 @@ const RiwayatDriver = () => {
                           TANGGAL KEMBALI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -581,7 +580,7 @@ const RiwayatDriver = () => {
                           STATUS
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -733,7 +732,7 @@ const RiwayatDriver = () => {
                       <button
                         type="button"
                         onClick={handleToggleDropdown}
-                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                       >
                         {itemsPerPage}
                         <svg
@@ -765,9 +764,9 @@ const RiwayatDriver = () => {
                               key={option}
                               type="button"
                               onClick={() => handleItemsPerPageChange(option)}
-                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                                 option === itemsPerPage
-                                  ? "bg-[#2671D9] text-white"
+                                  ? "bg-[#39AD1F] text-white"
                                   : ""
                               }`}
                             >
@@ -801,7 +800,7 @@ const RiwayatDriver = () => {
                           onClick={() => handlePageChange(i + 1)}
                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             currentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -818,7 +817,7 @@ const RiwayatDriver = () => {
                                 onClick={() => handlePageChange(i + 1)}
                                 className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                   currentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -854,7 +853,7 @@ const RiwayatDriver = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -882,7 +881,7 @@ const RiwayatDriver = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >

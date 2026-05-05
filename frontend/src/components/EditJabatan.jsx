@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -449,15 +449,14 @@ const EditJabatan = ({ roleId: propRoleId, onClose }) => {
       {loading ? (
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data jabatan...</p>
           </div>
         </div>
       ) : (
         <div className="bg-white rounded-[8px] min-h-screen">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Edit Jabatan
             </h1>
           </div>
@@ -550,7 +549,7 @@ const EditJabatan = ({ roleId: propRoleId, onClose }) => {
                 <button
                   type="button"
                   onClick={handleSubmit}
-                  className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 rounded cursor-pointer focus:outline-none focus:shadow-outline flex items-center justify-center"
+                  className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 rounded cursor-pointer focus:outline-none focus:shadow-outline flex items-center justify-center"
                 >
                   <FaSave className="mr-2" />
                   Simpan

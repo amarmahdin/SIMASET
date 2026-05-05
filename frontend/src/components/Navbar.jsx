@@ -237,7 +237,7 @@ const Navbar = ({ onMenuClick }) => {
               Selamat Datang di{" "}
             </span>
             <span className="min-[375px]:hidden">Selamat Datang </span>
-            <strong className="text-blue-700 whitespace-nowrap">SIMASET</strong>
+            <strong className="text-[#28a745] whitespace-nowrap">SIMASET</strong>
           </h1>
         </div>
         <div className="flex items-center gap-1 sm:gap-1.5 md:gap-2 lg:gap-3 flex-shrink-0">
@@ -1669,14 +1669,14 @@ const Navbar = ({ onMenuClick }) => {
             return (
               <React.Fragment key={index}>
                 {isLast ? (
-                  <h1 className="font-semibold whitespace-nowrap text-blue-700">
+                  <h1 className="font-semibold whitespace-nowrap text-[#39AD1F]">
                     {crumb}
                   </h1>
                 ) : (
                   <h1
                     className={`font-semibold whitespace-nowrap ${
                       breadcrumbPath
-                        ? "cursor-pointer hover:text-blue-700 transition-colors"
+                        ? "cursor-pointer hover:text-[#39AD1F] transition-colors"
                         : ""
                     }`}
                     onClick={() => {

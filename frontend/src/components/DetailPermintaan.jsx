@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import {
@@ -405,7 +405,7 @@ const DetailPermintaan = ({ onClose }) => {
       ) : loading ? (
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data permintaan...</p>
           </div>
         </div>
@@ -455,12 +455,11 @@ const DetailPermintaan = ({ onClose }) => {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border-b border-[#E5E7E9] border-w-[10px] gap-4">
             <div className="flex-1">
               <div className="flex">
-                <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
                 <h1 className="font-bold text-xl text-[#333333] ml-2">
                   Detail Permintaan
                 </h1>
               </div>
-              <h1 className="text-[#9C9C9C] mt-1">Detail Permintaan Mobil</h1>
+              <h1 className="text-[#9C9C9C] mt-1 ml-2">Detail Permintaan Mobil</h1>
             </div>
             <div className="flex flex-wrap gap-2">
             {role !== "Driver" && (
@@ -492,7 +491,7 @@ const DetailPermintaan = ({ onClose }) => {
             )}
               <button
                 onClick={handleBack}
-                className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-3 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer transition-colors"
+                className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-3 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer transition-colors"
               >
                 <FaArrowLeft className="mr-2" />
                 Kembali
@@ -527,7 +526,7 @@ const DetailPermintaan = ({ onClose }) => {
 
               {/* Center: Detail Mobil */}
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+                <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                   Detail Mobil
                 </h3>
                 <div className="space-y-4">
@@ -638,7 +637,7 @@ const DetailPermintaan = ({ onClose }) => {
 
               {/* Right: Detail Peminjaman */}
               <div className="flex-1">
-                <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+                <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                   Detail Peminjaman
                 </h3>
                 <div className="space-y-4">
@@ -769,7 +768,7 @@ const DetailPermintaan = ({ onClose }) => {
                       {/* Reimburse Summary Card - Tabel Only Layout */}
                       <div className="mt-6 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-lg p-4 sm:p-6 shadow-sm">
                         <div className="flex justify-between items-center mb-4">
-                          <h3 className="text-lg font-bold text-[#1F5AAD] flex items-center">
+                          <h3 className="text-lg font-bold text-[#2d8518] flex items-center">
                             <svg
                               className="w-5 h-5 mr-2"
                               fill="none"
@@ -1078,7 +1077,7 @@ const DetailPermintaan = ({ onClose }) => {
 
             {/* Bottom: Data Penumpang */}
             <div className="mt-8">
-              <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+              <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                 Data Penumpang
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">

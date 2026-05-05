@@ -1,4 +1,4 @@
-﻿import React, { useState, useCallback } from "react";
+import React, { useState, useCallback } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import Layout from "../pages/Layout";
 import { useNavigate } from "react-router-dom";
@@ -381,8 +381,7 @@ const AddJabatan = () => {
         <>
           <div className="bg-white rounded-[8px] min-h-screen">
             <div className="flex">
-              <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-              <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+              <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
                 Tambah Jabatan
               </h1>
             </div>
@@ -484,7 +483,7 @@ const AddJabatan = () => {
                   <div className="flex justify-end space-x-4 mt-4 pt-4 border-t border-gray-200">
                     <button
                       type="submit"
-                      className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 rounded cursor-pointer focus:outline-none focus:shadow-outline flex items-center justify-center"
+                      className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 rounded cursor-pointer focus:outline-none focus:shadow-outline flex items-center justify-center"
                     >
                       <FaSave className="mr-2" />
                       Tambah Jabatan

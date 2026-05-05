@@ -228,7 +228,7 @@ const ProfilePopup = ({ isOpen, onClose }) => {
                 onClick={() => {
                   setShowSettingPopup(true);
                 }}
-                className="flex-1 flex items-center justify-center space-x-2 bg-blue-600 text-white py-2.5 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium cursor-pointer"
+                className="flex-1 flex items-center justify-center space-x-2 bg-[#39AD1F] text-white py-2.5 px-4 rounded-lg hover:bg-[#2d8518] transition-colors font-medium cursor-pointer"
               >
                 <FaCog className="w-4 h-4" />
                 <span>Setting</span>

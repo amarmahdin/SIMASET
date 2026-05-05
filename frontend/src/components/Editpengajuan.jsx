@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import ResponsiveSelect from "./ResponsiveSelect.jsx";
 import MobileDateInput from "./MobileDateInput.jsx";
 import TimePicker from "./TimePicker.jsx";
@@ -348,7 +348,7 @@ const Editpengajuan = () => {
     return (
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen flex items-center justify-center">
-          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+          <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
           <p className="ml-2 text-gray-600">Memuat data...</p>
         </div>
       </Layout>
@@ -378,8 +378,7 @@ const Editpengajuan = () => {
         {/* Header */}
         <div className="flex items-center">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Edit Pengajuan
             </h1>
           </div>
@@ -531,7 +530,7 @@ const Editpengajuan = () => {
                     value={formData.destination}
                     onChange={handleInputChange}
                     disabled={isFormDisabled}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent ${
                       isFormDisabled ? "bg-gray-100 cursor-not-allowed" : ""
                     }`}
                     placeholder="Masukkan destinasi perjalanan"
@@ -550,7 +549,7 @@ const Editpengajuan = () => {
                     onChange={handleInputChange}
                     rows={3}
                     disabled={isFormDisabled}
-                    className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent ${
+                    className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent ${
                       isFormDisabled ? "bg-gray-100 cursor-not-allowed" : ""
                     }`}
                     placeholder="Jelaskan keperluan penggunaan mobil..."
@@ -568,7 +567,7 @@ const Editpengajuan = () => {
                       type="button"
                       onClick={handleAddPassenger}
                       disabled={isFormDisabled}
-                      className={`text-sm text-[#2671D9] hover:text-[#1F5AAD] font-medium ${
+                      className={`text-sm text-[#39AD1F] hover:text-[#2d8518] font-medium ${
                         isFormDisabled
                           ? "cursor-not-allowed opacity-50"
                           : "cursor-pointer"
@@ -608,7 +607,7 @@ const Editpengajuan = () => {
                             handlePassengerSelect(index, e.target.value)
                           }
                           disabled={isFormDisabled}
-                          className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent ${
+                          className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent ${
                             isFormDisabled
                               ? "bg-gray-100 cursor-not-allowed"
                               : ""
@@ -640,7 +639,7 @@ const Editpengajuan = () => {
                               )
                             }
                             disabled={isFormDisabled}
-                            className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent ${
+                            className={`w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent ${
                               isFormDisabled
                                 ? "bg-gray-100 cursor-not-allowed"
                                 : ""
@@ -661,7 +660,7 @@ const Editpengajuan = () => {
                     className={`text-sm font-semibold px-4 py-2 rounded-lg flex items-center justify-center ${
                       isFormDisabled
                         ? "bg-gray-400 cursor-not-allowed text-white"
-                        : "bg-[#2671D9] hover:bg-[#1F5AAD] text-white cursor-pointer"
+                        : "bg-[#39AD1F] hover:bg-[#2d8518] text-white cursor-pointer"
                     }`}
                   >
                     <FaSave className="mr-2" />

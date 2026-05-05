@@ -706,8 +706,7 @@ const DashboardEmployee = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Dashboard
             </h1>
           </div>
@@ -715,7 +714,7 @@ const DashboardEmployee = () => {
         </div>
 
         {/* Status Card */}
-        <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white mb-6 ml-4 mr-4">
+        <div className="bg-gradient-to-r from-[#39AD1F] to-[#2d8518] rounded-lg p-6 text-white mb-6 ml-4 mr-4">
           <div className="flex items-center justify-between">
             <div className="flex gap-3 items-stretch">
               <div className="flex items-center">
@@ -726,13 +725,13 @@ const DashboardEmployee = () => {
               </div>
               <div className="flex flex-col justify-center">
                 <h2 className="text-xl font-semibold mb-2">Pengajuan Saya</h2>
-                <span className="text-blue-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
+                <span className="text-green-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
                   Terakhir update: {new Date().toLocaleTimeString()}
                 </span>
               </div>
             </div>
             <div className="flex items-center gap-4">
-              <FaFileAlt className="text-4xl text-blue-200" />
+              <FaFileAlt className="text-4xl text-green-200" />
             </div>
           </div>
         </div>
@@ -752,7 +751,7 @@ const DashboardEmployee = () => {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setShowAdvanceModal(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#39AD1F] rounded-lg hover:bg-[#2d8518] transition-colors shadow-sm cursor-pointer"
                 >
                   <FaPlus className="text-[10px]" />
                   <span>Ajukan Advance</span>
@@ -772,7 +771,7 @@ const DashboardEmployee = () => {
                 {role === "Employee" && (
                   <button
                     onClick={() => navigate("/wallet/expense/new")}
-                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#2671D9] rounded-lg hover:bg-[#1F5AAD] transition-colors shadow-sm cursor-pointer"
+                    className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#39AD1F] rounded-lg hover:bg-[#2d8518] transition-colors shadow-sm cursor-pointer"
                   >
                     <FaPlus className="text-[10px]" />
                     <span>Penggunaan Saldo</span>
@@ -937,7 +936,7 @@ const DashboardEmployee = () => {
                     state: { from: "dashboardEmployee" },
                   })
                 }
-                className="flex items-center text-sm font-semibold px-2 py-2 bg-blue-500 text-white rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 ml-auto"
+                className="flex items-center text-sm font-semibold px-2 py-2 bg-[#39AD1F] text-white rounded-md hover:bg-[#2d8518] focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:ring-offset-2 ml-auto"
               >
                 <FaPlus className="mr-2 text-[10px]" />
                 Tambah
@@ -947,7 +946,7 @@ const DashboardEmployee = () => {
 
           {loading && (
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
               <p className="mt-2 text-gray-600">Memuat data...</p>
             </div>
           )}
@@ -972,7 +971,7 @@ const DashboardEmployee = () => {
                           NO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -984,7 +983,7 @@ const DashboardEmployee = () => {
                           PEMINJAMAN
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -996,7 +995,7 @@ const DashboardEmployee = () => {
                           NOMOR POLISI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1008,7 +1007,7 @@ const DashboardEmployee = () => {
                           RENCANA PINJAM
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1020,7 +1019,7 @@ const DashboardEmployee = () => {
                           RENCANA KEMBALI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1032,7 +1031,7 @@ const DashboardEmployee = () => {
                           STATUS
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>

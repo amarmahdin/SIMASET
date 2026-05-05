@@ -178,11 +178,11 @@ const TimePicker = ({
           maxLength={10}
           readOnly={false}
           autoComplete="off"
-          className={`w-full max-w-full h-10 pl-3 pr-10 py-2 border rounded-md bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#2671D9] cursor-text ${
+          className={`w-full max-w-full h-10 pl-3 pr-10 py-2 border rounded-md bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#39AD1F] cursor-text ${
             disabled
               ? "cursor-not-allowed bg-gray-100 text-gray-400 border-gray-300"
               : selected
-              ? "border-[#2671D9] text-gray-800"
+              ? "border-[#39AD1F] text-gray-800"
               : "border-gray-300 text-gray-800"
           }`}
         />
@@ -190,7 +190,7 @@ const TimePicker = ({
           className="absolute right-3 top-1/2 transform -translate-y-1/2 cursor-pointer z-10"
           onClick={handleIconClick}
         >
-          <FaClock className="text-[#1F5AAD]" />
+          <FaClock className="text-[#2d8518]" />
         </div>
       </div>
 
@@ -198,7 +198,7 @@ const TimePicker = ({
         <div className="absolute z-50 mt-1 w-[250px] rounded-md border border-gray-200 bg-white shadow-lg p-2">
           <div className="flex items-center justify-between mb-2">
             <div className="text-xs text-gray-600">Waktu</div>
-            <div className="font-semibold text-[#1F5AAD] text-sm">{`${tempHour}:${tempMinute}`}</div>
+            <div className="font-semibold text-[#2d8518] text-sm">{`${tempHour}:${tempMinute}`}</div>
           </div>
           <div className="border rounded-md p-2">
             <div className="text-[11px] text-gray-600 mb-2">Jam & Menit</div>
@@ -212,7 +212,7 @@ const TimePicker = ({
                   value={tempHour}
                   onChange={(e) => handleHourInput(e.target.value)}
                   onBlur={(e) => handleHourInput(e.target.value)}
-                  className="w-12 h-8 text-lg font-semibold text-center border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9]"
+                  className="w-12 h-8 text-lg font-semibold text-center border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F]"
                 />
                 <div className="flex flex-col ml-1">
                   <button
@@ -241,7 +241,7 @@ const TimePicker = ({
                   value={tempMinute}
                   onChange={(e) => handleMinuteInput(e.target.value)}
                   onBlur={(e) => handleMinuteInput(e.target.value)}
-                  className="w-12 h-8 text-lg font-semibold text-center border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9]"
+                  className="w-12 h-8 text-lg font-semibold text-center border border-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F]"
                 />
                 <div className="flex flex-col ml-1">
                   <button
@@ -285,14 +285,14 @@ const TimePicker = ({
                   onChange && onChange(`${hh}:${mm}`);
                   setOpen(false);
                 }}
-                className="px-2 py-1 text-[#1F5AAD] hover:underline"
+                className="px-2 py-1 text-[#2d8518] hover:underline"
               >
                 Sekarang
               </button>
               <button
                 type="button"
                 onClick={() => apply(tempHour, tempMinute)}
-                className="px-2 py-1 bg-[#2671D9] text-white rounded-md"
+                className="px-2 py-1 bg-[#39AD1F] text-white rounded-md"
               >
                 Simpan
               </button>

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate, useLocation } from 'react-router-dom';
 import { FaArrowLeft, FaSave, FaTrash } from 'react-icons/fa';
@@ -218,8 +218,7 @@ const Addpengajuan = () => {
       {/* Header */}
       <div className="flex items-center">
         <div className="flex">
-          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Tambah Pengajuan
           </h1>
         </div>
@@ -307,7 +306,7 @@ const Addpengajuan = () => {
               name="destination"
               value={formData.destination}
               onChange={handleInputChange}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
               placeholder="Masukkan destinasi perjalanan..."
               required
             />
@@ -323,7 +322,7 @@ const Addpengajuan = () => {
               value={formData.purpose}
               onChange={handleInputChange}
               rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
               placeholder="Jelaskan keperluan penggunaan mobil..."
               required
             />
@@ -338,7 +337,7 @@ const Addpengajuan = () => {
               <button
                 type="button"
                 onClick={handleAddPassenger}
-                className="text-sm text-[#2671D9] hover:text-[#1F5AAD] font-medium"
+                className="text-sm text-[#39AD1F] hover:text-[#2d8518] font-medium"
               >
                 + Tambah Penumpang
               </button>
@@ -364,7 +363,7 @@ const Addpengajuan = () => {
                     <select
                       value={passenger.userId}
                       onChange={(e) => handlePassengerSelect(index, e.target.value)}
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent cursor-pointer"
+                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent cursor-pointer"
                     >
                       <option value="">Pilih Penumpang</option>
                       {employees.map(employee => (
@@ -385,7 +384,7 @@ const Addpengajuan = () => {
                         type="text"
                         value={passenger.name}
                         onChange={(e) => handlePassengerChange(index, 'name', e.target.value)}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
                         placeholder="Masukkan nama"
                       />
                     </div>
@@ -398,7 +397,7 @@ const Addpengajuan = () => {
           <div className="flex justify-end space-x-4">
             <button
               type="submit"
-              className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center"
+              className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center"
             >
               <FaSave className="mr-2" />
               Simpan

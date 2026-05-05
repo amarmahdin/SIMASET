@@ -677,7 +677,7 @@ const Sidebar = ({ onClose }) => {
       <nav className="mt-4">
         <ul>
           <li
-            className={`ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#2671D9] hover:text-white rounded-[8px] cursor-pointer flex items-center group ${
+            className={`ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#39AD1F] hover:text-white rounded-[8px] cursor-pointer flex items-center group ${
               (location.pathname === "/dashboard" ||
                 location.pathname === "/dashboardemployee" ||
                 location.pathname === "/dashboardkordinator" ||
@@ -707,7 +707,7 @@ const Sidebar = ({ onClose }) => {
                   isWalletRoute(location.pathname))
               ) &&
               !(isAdvanceDetailRoute(location.pathname) && role !== "Finance")
-                ? "bg-[#2671D9] text-white"
+                ? "bg-[#39AD1F] text-white"
                 : ""
             }`}
             onClick={() => {
@@ -756,7 +756,7 @@ const Sidebar = ({ onClose }) => {
                 ) &&
                 !(isAdvanceDetailRoute(location.pathname) && role !== "Finance")
                   ? "text-white"
-                  : "text-[#2671D9]"
+                  : "text-[#39AD1F]"
               }`}
             />
             Dashboard
@@ -764,10 +764,10 @@ const Sidebar = ({ onClose }) => {
           {/* Top Up Saldo Menu - Only for Finance role (not Admin/HRD/Administrator) */}
           {role === "Finance" && (
             <li
-              className={`ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#2671D9] hover:text-white rounded-[8px] cursor-pointer flex items-center group ${
+              className={`ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#39AD1F] hover:text-white rounded-[8px] cursor-pointer flex items-center group ${
                 location.pathname === "/finance/advance" ||
                 isFinanceAdvanceRoute(location.pathname, role)
-                  ? "bg-[#2671D9] text-white"
+                  ? "bg-[#39AD1F] text-white"
                   : ""
               }`}
               onClick={() => {
@@ -780,7 +780,7 @@ const Sidebar = ({ onClose }) => {
                   location.pathname === "/finance/advance" ||
                   isFinanceAdvanceRoute(location.pathname, role)
                     ? "text-white"
-                    : "text-[#2671D9]"
+                    : "text-[#39AD1F]"
                 }`}
               />
               Top Up Saldo
@@ -1070,8 +1070,8 @@ const Sidebar = ({ onClose }) => {
               return (
                 <li key={index}>
                   <div
-                    className={`mt-2 ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#2671D9] hover:text-white rounded-[8px] cursor-pointer flex items-center group ${
-                      isMenuActive ? "bg-[#2671D9] text-white" : ""
+                    className={`mt-2 ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#39AD1F] hover:text-white rounded-[8px] cursor-pointer flex items-center group ${
+                      isMenuActive ? "bg-[#39AD1F] text-white" : ""
                     }`}
                     onClick={() => {
                       if (onClose) onClose();
@@ -1096,7 +1096,7 @@ const Sidebar = ({ onClose }) => {
                   >
                     <menu.icon
                       className={`ml-6 mr-2 w-4 h-3 group-hover:text-white ${
-                        isMenuActive ? "text-white" : "text-[#2671D9]"
+                        isMenuActive ? "text-white" : "text-[#39AD1F]"
                       }`}
                     />
                     {menu.title}
@@ -1109,15 +1109,15 @@ const Sidebar = ({ onClose }) => {
             return (
               <li key={index}>
                 <div
-                  className={`mt-2 ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#2671D9] hover:text-white rounded-[8px] cursor-pointer flex justify-between items-center group ${
-                    isActive ? "bg-[#2671D9] text-white" : ""
+                  className={`mt-2 ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#39AD1F] hover:text-white rounded-[8px] cursor-pointer flex justify-between items-center group ${
+                    isActive ? "bg-[#39AD1F] text-white" : ""
                   }`}
                   onClick={() => toggleMenu(menu.title)}
                 >
                   <div className="flex items-center">
                     <menu.icon
                       className={`ml-6 mr-2 w-4 h-3 group-hover:text-white ${
-                        isActive ? "text-white" : "text-[#2671D9]"
+                        isActive ? "text-white" : "text-[#39AD1F]"
                       }`}
                     />
                     {menu.title}
@@ -1130,13 +1130,13 @@ const Sidebar = ({ onClose }) => {
                   {openMenus[menu.title] ? (
                     <FaChevronDown
                       className={`group-hover:text-white mr-4 mt-1 ${
-                        isActive ? "text-white" : "text-[#2671D9]"
+                        isActive ? "text-white" : "text-[#39AD1F]"
                       }`}
                     />
                   ) : (
                     <FaChevronRight
                       className={`group-hover:text-white mr-4 mt-1 ${
-                        isActive ? "text-white" : "text-[#2671D9]"
+                        isActive ? "text-white" : "text-[#39AD1F]"
                       }`}
                     />
                   )}
@@ -1458,8 +1458,8 @@ const Sidebar = ({ onClose }) => {
                       return (
                         <li
                           key={subIndex}
-                          className={`ml-6 mt-1 h-[32px] w-[190px] text-sm font-semibold hover:bg-[#2671D9] hover:text-white rounded-[8px] cursor-pointer flex items-center justify-between group ${
-                            isSubActive ? "bg-[#2671D9] text-white" : ""
+                          className={`ml-6 mt-1 h-[32px] w-[190px] text-sm font-semibold hover:bg-[#39AD1F] hover:text-white rounded-[8px] cursor-pointer flex items-center justify-between group ${
+                            isSubActive ? "bg-[#39AD1F] text-white" : ""
                           }`}
                           onClick={() => {
                             console.log(
@@ -1488,13 +1488,13 @@ const Sidebar = ({ onClose }) => {
             );
           })}
           <li
-            className="mt-2 ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#2671D9] hover:text-white rounded-[8px] cursor-pointer flex items-center group"
+            className="mt-2 ml-4 h-[40px] w-[216px] text-sm font-semibold hover:bg-[#39AD1F] hover:text-white rounded-[8px] cursor-pointer flex items-center group"
             onClick={() => {
               if (onClose) onClose();
               handleLogout();
             }}
           >
-            <FaSignOutAlt className="ml-6 mr-2 w-4 h-3 group-hover:text-white text-[#2671D9]" />
+            <FaSignOutAlt className="ml-6 mr-2 w-4 h-3 group-hover:text-white text-[#39AD1F]" />
             Logout
           </li>
         </ul>

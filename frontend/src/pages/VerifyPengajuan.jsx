@@ -56,7 +56,7 @@ const VerifyPengajuan = () => {
     return (
       <div className="min-h-screen bg-gray-100 flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#2671D9]"></div>
+          <div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#39AD1F]"></div>
           <p className="mt-4 text-gray-600">Memverifikasi pengajuan...</p>
         </div>
       </div>

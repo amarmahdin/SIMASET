@@ -82,7 +82,7 @@ const MobileDateInput = ({
       <button
         type="button"
         onClick={openPicker}
-        className={`w-full max-w-full h-10 px-3 py-2 border border-gray-300 rounded-md bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent ${
+        className={`w-full max-w-full h-10 px-3 py-2 border border-gray-300 rounded-md bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent ${
           disabled
             ? "cursor-not-allowed bg-gray-100 text-gray-400"
             : "cursor-pointer text-gray-800"
@@ -90,7 +90,7 @@ const MobileDateInput = ({
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <FaCalendarAlt className="text-[#1F5AAD]" />
+            <FaCalendarAlt className="text-[#2d8518]" />
             <span className="block truncate">
               {value ? (
                 formatDate(value, type)
@@ -116,7 +116,7 @@ const MobileDateInput = ({
           <button
             type="button"
             onClick={() => onChange && onChange(toTodayValue())}
-            className="px-2 py-1 text-[#1F5AAD] hover:underline"
+            className="px-2 py-1 text-[#2d8518] hover:underline"
           >
             Hari ini
           </button>

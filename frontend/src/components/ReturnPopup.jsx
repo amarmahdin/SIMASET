@@ -424,7 +424,7 @@ const ReturnPopup = ({
                   <textarea
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
-                    className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-[#2671D9] text-sm ${
+                    className={`w-full px-3 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-[#39AD1F] text-sm ${
                       errors.reason ? "border-red-500" : "border-gray-300"
                     }`}
                     rows={3}
@@ -443,7 +443,7 @@ const ReturnPopup = ({
                   <textarea
                     value={returnNotes}
                     onChange={(e) => setReturnNotes(e.target.value)}
-                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-[#2671D9] text-sm"
+                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-[#39AD1F] text-sm"
                     rows={2}
                     placeholder="Tambahkan catatan tentang kondisi mobil..."
                     disabled={loading}
@@ -502,7 +502,7 @@ const ReturnPopup = ({
                                   value={barangQuantities[index] || ''}
                                   onChange={(e) => handleQuantityChange(index, e.target.value)}
                                   placeholder="Jumlah aktual"
-                                  className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#2671D9]"
+                                  className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#39AD1F]"
                                 />
                               </div>
 
@@ -514,7 +514,7 @@ const ReturnPopup = ({
                                   onChange={(e) => handleNoteChange(index, e.target.value)}
                                   placeholder="Tambahkan catatan jika ada ketidaksesuaian..."
                                   rows="2"
-                                  className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#2671D9] resize-none"
+                                  className="w-full px-2 py-1 text-xs border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#39AD1F] resize-none"
                                 />
                               </div>
                             </div>
@@ -534,11 +534,11 @@ const ReturnPopup = ({
                   </label>
                   <div
                     tabIndex={0}
-                    className={`border-2 border-dashed rounded-lg p-2 text-center transition-colors focus-within:border-[#2671D9] focus-within:ring-2 focus-within:ring-[#2671D9] ${
+                    className={`border-2 border-dashed rounded-lg p-2 text-center transition-colors focus-within:border-[#39AD1F] focus-within:ring-2 focus-within:ring-[#39AD1F] ${
                       errors.photo
                         ? "border-red-500 bg-red-50"
                         : photos.length > 0
-                        ? "border-[#2671D9]"
+                        ? "border-[#39AD1F]"
                         : "border-gray-300 hover:border-gray-400"
                     }`}
                   >
@@ -609,11 +609,11 @@ const ReturnPopup = ({
                   </label>
                   <div
                     tabIndex={0}
-                    className={`border-2 border-dashed rounded-lg p-2 text-center transition-colors focus-within:border-[#2671D9] focus-within:ring-2 focus-within:ring-[#2671D9] ${
+                    className={`border-2 border-dashed rounded-lg p-2 text-center transition-colors focus-within:border-[#39AD1F] focus-within:ring-2 focus-within:ring-[#39AD1F] ${
                       errors.video
                         ? "border-red-500 bg-red-50"
                         : videos.length > 0
-                        ? "border-[#2671D9]"
+                        ? "border-[#39AD1F]"
                         : "border-gray-300 hover:border-gray-400"
                     }`}
                   >

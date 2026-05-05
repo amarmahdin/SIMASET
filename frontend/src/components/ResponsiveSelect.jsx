@@ -40,7 +40,7 @@ const ResponsiveSelect = ({
       {/* Trigger */}
       <button
         type="button"
-        className={`w-full px-3 py-2 border border-gray-300 rounded-md bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent ${disabled ? 'cursor-not-allowed bg-gray-100' : 'cursor-pointer'}`}
+        className={`w-full px-3 py-2 border border-gray-300 rounded-md bg-white text-left focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent ${disabled ? 'cursor-not-allowed bg-gray-100' : 'cursor-pointer'}`}
         onClick={() => !disabled && setOpen(o => !o)}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -63,7 +63,7 @@ const ResponsiveSelect = ({
                 role="option"
                 aria-selected={selected ? opt.value === selected.value : false}
                 onClick={() => handleSelect(opt)}
-                className={`px-3 py-2 text-sm leading-5 break-words whitespace-normal hover:bg-[#EAF2FE] cursor-pointer ${selected && opt.value === selected.value ? 'bg-[#EAF2FE] text-[#1F5AAD] font-semibold' : 'text-gray-800'}`}
+                className={`px-3 py-2 text-sm leading-5 break-words whitespace-normal hover:bg-[#EAF2FE] cursor-pointer ${selected && opt.value === selected.value ? 'bg-[#EAF2FE] text-[#2d8518] font-semibold' : 'text-gray-800'}`}
               >
                 {opt.label}
               </li>

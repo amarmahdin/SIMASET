@@ -1361,8 +1361,7 @@ const DashboardFinance = () => {
           {/* Header */}
           <div className="mb-6">
             <div className="flex">
-              <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-              <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+              <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
                 Dashboard
               </h1>
             </div>
@@ -1370,7 +1369,7 @@ const DashboardFinance = () => {
           </div>
 
           {/* Status Card */}
-          <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white mb-6 ml-4 mr-4">
+          <div className="bg-gradient-to-r from-[#39AD1F] to-[#2d8518] rounded-lg p-6 text-white mb-6 ml-4 mr-4">
             <div className="flex items-center justify-between">
               <div className="flex gap-3 items-stretch">
                 <div className="flex items-center">
@@ -1381,12 +1380,12 @@ const DashboardFinance = () => {
                 </div>
                 <div className="flex flex-col justify-center">
                   <h2 className="text-xl font-semibold mb-2">Kelola Finance</h2>
-                  <span className="text-blue-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
+                  <span className="text-green-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
                     Terakhir update: {new Date().toLocaleTimeString()}
                   </span>
                 </div>
               </div>
-              <FaMoneyBillWave className="text-4xl text-blue-200" />
+              <FaMoneyBillWave className="text-4xl text-green-200" />
             </div>
           </div>
 
@@ -1525,7 +1524,7 @@ const DashboardFinance = () => {
                           NO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1537,7 +1536,7 @@ const DashboardFinance = () => {
                           MENGAJUKAN
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1549,7 +1548,7 @@ const DashboardFinance = () => {
                           TRIP INFO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1561,7 +1560,7 @@ const DashboardFinance = () => {
                           AMOUNT
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1573,7 +1572,7 @@ const DashboardFinance = () => {
                           DATE
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1585,7 +1584,7 @@ const DashboardFinance = () => {
                           STATUS
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1597,7 +1596,7 @@ const DashboardFinance = () => {
                           SUMBER
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1768,7 +1767,7 @@ const DashboardFinance = () => {
                     <button
                       type="button"
                       onClick={handleToggleDropdown}
-                      className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                      className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                     >
                       {itemsPerPage}
                       <svg
@@ -1800,9 +1799,9 @@ const DashboardFinance = () => {
                             key={option}
                             type="button"
                             onClick={() => handleItemsPerPageChange(option)}
-                            className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                            className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                               option === itemsPerPage
-                                ? "bg-[#2671D9] text-white"
+                                ? "bg-[#39AD1F] text-white"
                                 : ""
                             }`}
                           >
@@ -1837,7 +1836,7 @@ const DashboardFinance = () => {
                           onClick={() => handlePageChange(i + 1)}
                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             currentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -1854,7 +1853,7 @@ const DashboardFinance = () => {
                                 onClick={() => handlePageChange(i + 1)}
                                 className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                   currentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -1890,7 +1889,7 @@ const DashboardFinance = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -1918,7 +1917,7 @@ const DashboardFinance = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -1966,7 +1965,7 @@ const DashboardFinance = () => {
             <div className="w-full max-w-[1200px]">
               {advanceLoading ? (
                 <div className="text-center py-8">
-                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+                  <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
                   <p className="mt-2 text-gray-600">Memuat data advance...</p>
                 </div>
               ) : (
@@ -1982,7 +1981,7 @@ const DashboardFinance = () => {
                             NO
                             <FaSort
                               className="ml-1"
-                              style={{ color: "#93B8EC" }}
+                              style={{ color: "#39AD1F" }}
                             />
                           </button>
                         </th>
@@ -1994,7 +1993,7 @@ const DashboardFinance = () => {
                             EMPLOYEE
                             <FaSort
                               className="ml-1"
-                              style={{ color: "#93B8EC" }}
+                              style={{ color: "#39AD1F" }}
                             />
                           </button>
                         </th>
@@ -2006,7 +2005,7 @@ const DashboardFinance = () => {
                             JUDUL
                             <FaSort
                               className="ml-1"
-                              style={{ color: "#93B8EC" }}
+                              style={{ color: "#39AD1F" }}
                             />
                           </button>
                         </th>
@@ -2020,7 +2019,7 @@ const DashboardFinance = () => {
                             JUMLAH
                             <FaSort
                               className="ml-1"
-                              style={{ color: "#93B8EC" }}
+                              style={{ color: "#39AD1F" }}
                             />
                           </button>
                         </th>
@@ -2032,7 +2031,7 @@ const DashboardFinance = () => {
                             TANGGAL
                             <FaSort
                               className="ml-1"
-                              style={{ color: "#93B8EC" }}
+                              style={{ color: "#39AD1F" }}
                             />
                           </button>
                         </th>
@@ -2044,7 +2043,7 @@ const DashboardFinance = () => {
                             STATUS
                             <FaSort
                               className="ml-1"
-                              style={{ color: "#93B8EC" }}
+                              style={{ color: "#39AD1F" }}
                             />
                           </button>
                         </th>
@@ -2157,7 +2156,7 @@ const DashboardFinance = () => {
                     <button
                       type="button"
                       onClick={handleAdvanceToggleDropdown}
-                      className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                      className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                     >
                       {advanceItemsPerPage}
                       <svg
@@ -2191,9 +2190,9 @@ const DashboardFinance = () => {
                             onClick={() =>
                               handleAdvanceItemsPerPageChange(option)
                             }
-                            className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                            className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                               option === advanceItemsPerPage
-                                ? "bg-[#2671D9] text-white"
+                                ? "bg-[#39AD1F] text-white"
                                 : ""
                             }`}
                           >
@@ -2226,7 +2225,7 @@ const DashboardFinance = () => {
                           onClick={() => handleAdvancePageChange(i + 1)}
                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             advanceCurrentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -2243,7 +2242,7 @@ const DashboardFinance = () => {
                                 onClick={() => handleAdvancePageChange(i + 1)}
                                 className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                   advanceCurrentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -2281,7 +2280,7 @@ const DashboardFinance = () => {
                                   onClick={() => handleAdvancePageChange(page)}
                                   className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                     advanceCurrentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -2309,7 +2308,7 @@ const DashboardFinance = () => {
                                   onClick={() => handleAdvancePageChange(page)}
                                   className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                     advanceCurrentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate, useLocation } from "react-router-dom";
 import {
@@ -616,7 +616,7 @@ const DashboardKordinator = () => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data return pending...</p>
           </div>
         </div>
@@ -642,8 +642,7 @@ const DashboardKordinator = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Dashboard
             </h1>
           </div>
@@ -653,7 +652,7 @@ const DashboardKordinator = () => {
         </div>
 
         {/* Status Card */}
-        <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white mb-6 ml-4 mr-4">
+        <div className="bg-gradient-to-r from-[#39AD1F] to-[#2d8518] rounded-lg p-6 text-white mb-6 ml-4 mr-4">
           <div className="flex items-center justify-between">
             <div className="flex gap-3 items-stretch">
               <div className="flex items-center">
@@ -664,12 +663,12 @@ const DashboardKordinator = () => {
               </div>
               <div className="flex flex-col justify-center">
                 <h2 className="text-xl font-semibold mb-2">Kordinator Mobil</h2>
-                <span className="text-blue-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
+                <span className="text-green-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
                   Terakhir update: {new Date().toLocaleTimeString()}
                 </span>
               </div>
             </div>
-            <FaCar className="text-4xl text-blue-200" />
+            <FaCar className="text-4xl text-green-200" />
           </div>
         </div>
 
@@ -746,14 +745,14 @@ const DashboardKordinator = () => {
                 placeholder="Cari inspeksi..."
                 value={inspectionSearchQuery}
                 onChange={handleInspectionSearchChange}
-                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
               />
             </div>
           </div>
 
           {inspectionLoading && (
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
               <p className="mt-2 text-gray-600">Memuat data...</p>
             </div>
           )}
@@ -772,7 +771,7 @@ const DashboardKordinator = () => {
                           NO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -784,7 +783,7 @@ const DashboardKordinator = () => {
                           NAMA
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -796,7 +795,7 @@ const DashboardKordinator = () => {
                           MOBIL
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -810,7 +809,7 @@ const DashboardKordinator = () => {
                           WAKTU PINJAM
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -824,7 +823,7 @@ const DashboardKordinator = () => {
                           WAKTU KEMBALI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -836,7 +835,7 @@ const DashboardKordinator = () => {
                           STATUS
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -924,7 +923,7 @@ const DashboardKordinator = () => {
                       <button
                         type="button"
                         onClick={handleInspectionToggleDropdown}
-                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                       >
                         {inspectionItemsPerPage}
                         <svg
@@ -958,9 +957,9 @@ const DashboardKordinator = () => {
                               onClick={() =>
                                 handleInspectionItemsPerPageChange(option)
                               }
-                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                                 option === inspectionItemsPerPage
-                                  ? "bg-[#2671D9] text-white"
+                                  ? "bg-[#39AD1F] text-white"
                                   : ""
                               }`}
                             >
@@ -994,7 +993,7 @@ const DashboardKordinator = () => {
                           onClick={() => handleInspectionPageChange(i + 1)}
                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             inspectionCurrentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -1013,7 +1012,7 @@ const DashboardKordinator = () => {
                                 }
                                 className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                   inspectionCurrentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -1054,7 +1053,7 @@ const DashboardKordinator = () => {
                                   }
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     inspectionCurrentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -1084,7 +1083,7 @@ const DashboardKordinator = () => {
                                   }
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     inspectionCurrentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -1137,14 +1136,14 @@ const DashboardKordinator = () => {
                 placeholder="Cari data..."
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
               />
             </div>
           </div>
 
           {loading && (
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
               <p className="mt-2 text-gray-600">Memuat data...</p>
             </div>
           )}
@@ -1169,7 +1168,7 @@ const DashboardKordinator = () => {
                           NO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1181,7 +1180,7 @@ const DashboardKordinator = () => {
                           NAMA
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1193,7 +1192,7 @@ const DashboardKordinator = () => {
                           MOBIL
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1205,7 +1204,7 @@ const DashboardKordinator = () => {
                           WAKTU PINJAM
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1217,7 +1216,7 @@ const DashboardKordinator = () => {
                           WAKTU KEMBALI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1229,7 +1228,7 @@ const DashboardKordinator = () => {
                           STATUS
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1328,7 +1327,7 @@ const DashboardKordinator = () => {
                       <button
                         type="button"
                         onClick={handleToggleDropdown}
-                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                       >
                         {itemsPerPage}
                         <svg
@@ -1360,9 +1359,9 @@ const DashboardKordinator = () => {
                               key={option}
                               type="button"
                               onClick={() => handleItemsPerPageChange(option)}
-                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                                 option === itemsPerPage
-                                  ? "bg-[#2671D9] text-white"
+                                  ? "bg-[#39AD1F] text-white"
                                   : ""
                               }`}
                             >
@@ -1396,7 +1395,7 @@ const DashboardKordinator = () => {
                           onClick={() => handlePageChange(i + 1)}
                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             currentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -1413,7 +1412,7 @@ const DashboardKordinator = () => {
                                 onClick={() => handlePageChange(i + 1)}
                                 className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                   currentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -1449,7 +1448,7 @@ const DashboardKordinator = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -1477,7 +1476,7 @@ const DashboardKordinator = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >

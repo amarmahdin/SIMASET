@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import Layout from "./Layout";
 import { FaEdit, FaEye, FaTrash, FaPlus, FaChevronLeft, FaChevronRight, FaSearch, FaFilter, FaSort } from "react-icons/fa";
@@ -324,8 +324,7 @@ const Pengemudi = () => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex">
-          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Data Pengemudi
           </h1>
         </div>
@@ -342,15 +341,15 @@ const Pengemudi = () => {
                 placeholder={isDriver ? "Cari data saya..." : "Cari pengemudi..."}
                 value={searchQuery}
                 onChange={handleSearchChange}
-                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
               />
             </div>
             <div className="relative" ref={filterDropdownRef}>
               <button
                 onClick={handleToggleFilterDropdown}
-                className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent bg-white w-full sm:w-auto"
+                className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent bg-white w-full sm:w-auto"
               >
-                <FaFilter className="mr-1 text-[#2671D9] text-sm" />
+                <FaFilter className="mr-1 text-[#39AD1F] text-sm" />
                 {statusFilter === 'Semua' ? 'Filter' : statusFilter}
               </button>
               {isFilterDropdownOpen && (
@@ -359,7 +358,7 @@ const Pengemudi = () => {
                     <button
                       key={option}
                       onClick={() => handleStatusFilterChange(option)}
-                      className={`w-full text-left px-3 py-2 text-sm hover:bg-[#2671D9] hover:text-white ${option === statusFilter ? 'bg-[#2671D9] text-white' : 'text-gray-700'}`}
+                      className={`w-full text-left px-3 py-2 text-sm hover:bg-[#39AD1F] hover:text-white ${option === statusFilter ? 'bg-[#39AD1F] text-white' : 'text-gray-700'}`}
                     >
                       {option}
                     </button>
@@ -371,7 +370,7 @@ const Pengemudi = () => {
               {isAdmin && hasPermission(permissions, 'create user', role) && (
                 <button
                   onClick={() => navigate("/users/add")}
-                  className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center w-full sm:w-auto"
+                  className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center w-full sm:w-auto"
                 >
                   <strong className="mr-1 font-bold text-base">+</strong>
                   Tambah
@@ -382,7 +381,7 @@ const Pengemudi = () => {
 
           {loading && (
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
               <p className="mt-2 text-gray-600">Memuat data...</p>
             </div>
           )}
@@ -405,7 +404,7 @@ const Pengemudi = () => {
                           className="flex items-center hover:text-gray-700 cursor-pointer select-none"
                         >
                           No
-                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                          <FaSort className="ml-1" style={{ color: '#39AD1F' }} />
                         </button>
                       </th>
                       <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -414,7 +413,7 @@ const Pengemudi = () => {
                           className="flex items-center hover:text-gray-700 cursor-pointer"
                         >
                           NIP
-                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                          <FaSort className="ml-1" style={{ color: '#39AD1F' }} />
                         </button>
                       </th>
                       <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -423,7 +422,7 @@ const Pengemudi = () => {
                           className="flex items-center hover:text-gray-700 cursor-pointer"
                         >
                           NAMA
-                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                          <FaSort className="ml-1" style={{ color: '#39AD1F' }} />
                         </button>
                       </th>
                       <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -432,7 +431,7 @@ const Pengemudi = () => {
                           className="flex items-center hover:text-gray-700 cursor-pointer"
                         >
                           NO HP
-                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                          <FaSort className="ml-1" style={{ color: '#39AD1F' }} />
                         </button>
                       </th>
                       <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -441,7 +440,7 @@ const Pengemudi = () => {
                           className="flex items-center hover:text-gray-700 cursor-pointer"
                         >
                           STATUS
-                          <FaSort className="ml-1" style={{ color: '#93B8EC' }} />
+                          <FaSort className="ml-1" style={{ color: '#39AD1F' }} />
                         </button>
                       </th>
                       <th className="py-2 sm:py-3 px-2 sm:px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -539,7 +538,7 @@ const Pengemudi = () => {
                       <button
                         type="button"
                         onClick={handleToggleDropdown}
-                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                       >
                         {itemsPerPage}
                         <svg className={`w-3 h-4 ml-1 transition-transform duration-200 ${isDropdownOpen ? 'rotate-180' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -553,7 +552,7 @@ const Pengemudi = () => {
                               key={option}
                               type="button"
                               onClick={() => handleItemsPerPageChange(option)}
-                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${option === itemsPerPage ? 'bg-[#2671D9] text-white' : ''}`}
+                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${option === itemsPerPage ? 'bg-[#39AD1F] text-white' : ''}`}
                             >
                               {option}
                             </button>
@@ -581,7 +580,7 @@ const Pengemudi = () => {
                           onClick={() => handlePageChange(i + 1)}
                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             currentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -598,7 +597,7 @@ const Pengemudi = () => {
                                 onClick={() => handlePageChange(i + 1)}
                                 className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                   currentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -630,7 +629,7 @@ const Pengemudi = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -656,7 +655,7 @@ const Pengemudi = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`relative inline-flex items-center px-3 py-2 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >

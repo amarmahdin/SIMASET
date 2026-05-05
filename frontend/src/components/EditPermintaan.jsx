@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaEdit, FaArrowLeft, FaCheck, FaTimes } from "react-icons/fa";
@@ -392,7 +392,7 @@ const EditPermintaan = ({ onClose }) => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data permintaan...</p>
           </div>
         </div>
@@ -431,17 +431,16 @@ const EditPermintaan = ({ onClose }) => {
         <div className="flex justify-between items-center p-4 border-b border-[#E5E7E9] border-w-[10px]">
           <div className="">
             <div className="flex">
-              <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
               <h1 className="font-bold text-xl text-[#333333] ml-2">
                 Edit Permintaan
               </h1>
             </div>
-            <h1 className="text-[#9C9C9C] mt-1">Edit Permintaan Mobil</h1>
+            <h1 className="text-[#9C9C9C] mt-1 ml-2">Edit Permintaan Mobil</h1>
           </div>
           <div className="flex space-x-3">
             <button
               onClick={handleBack}
-              className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
+              className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
             >
               <FaArrowLeft className="mr-2" />
               Kembali
@@ -519,7 +518,7 @@ const EditPermintaan = ({ onClose }) => {
 
             {/* Center: Detail Mobil */}
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+              <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                 Detail Mobil
               </h3>
               <div className="space-y-4">
@@ -646,7 +645,7 @@ const EditPermintaan = ({ onClose }) => {
 
             {/* Right: Detail Peminjaman - Editable Form */}
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+              <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                 Detail Peminjaman
               </h3>
               <div className="space-y-4">
@@ -844,7 +843,7 @@ const EditPermintaan = ({ onClose }) => {
 
           {/* Bottom: Data Penumpang */}
           <div className="mt-8">
-            <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+            <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
               Data Penumpang
             </h3>
 

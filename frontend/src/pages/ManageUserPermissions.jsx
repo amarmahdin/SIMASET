@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback, useMemo } from "react";
+import React, { useState, useEffect, useCallback, useMemo } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
@@ -328,7 +328,7 @@ const ManageUserPermissions = () => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data...</p>
           </div>
         </div>
@@ -352,8 +352,7 @@ const ManageUserPermissions = () => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex">
-          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Manage Permissions Per User
           </h1>
         </div>
@@ -464,7 +463,7 @@ const ManageUserPermissions = () => {
             type="button"
             onClick={() => setShowSaveModal(true)}
             disabled={savingUserId === "all"}
-            className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <FaSave className="mr-2" />
             {savingUserId === "all" ? "Menyimpan..." : "Simpan"}

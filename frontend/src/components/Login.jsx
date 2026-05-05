@@ -46,75 +46,83 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className='flex flex-col lg:flex-row w-full max-w-4xl shadow-2xl rounded-2xl overflow-hidden'>
-        <div className="hidden lg:block lg:w-1/2">
-          <img src="/assets/login.jpg" alt="Login Background" className="h-full w-full object-cover" />
-        </div>
-        <div className="w-full lg:w-1/2 flex items-center justify-center p-8 sm:p-12 bg-white">
-          <div className="max-w-md w-full space-y-6">
-            <div>
-              <h2 className="text-center text-3xl font-extrabold text-gray-900">LOGIN</h2>
-              <p className="mt-2 text-center text-sm text-gray-600">
-                Welcome to SIMASET - Sistem Manajemen Aset
-              </p>
-            </div>
-            <form className="space-y-6" onSubmit={handleLogin}>
-              {showSuccess && (
-                <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                  <div className="flex items-center justify-center">
-                    <FaCheckCircle className="text-green-600 text-xl mr-2" />
-                    <p className="text-green-800 font-medium text-sm">
-                      Email berhasil diverifikasi! Silakan login dengan akun Anda.
-                    </p>
+    <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4 sm:px-6 lg:px-8">
+      <div className="relative w-full max-w-sm sm:max-w-md md:max-w-lg lg:max-w-xl">
+        <img
+          src="/assets/login.jpg"
+          alt="Login Background"
+          className="w-full h-auto rounded-2xl shadow-2xl object-cover"
+        />
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="w-[85%] max-w-xs sm:max-w-sm bg-white/95 backdrop-blur-sm rounded-xl shadow-xl p-5 sm:p-6">
+            <div className="space-y-6">
+              <div>
+                <h2 className="text-center text-2xl sm:text-3xl font-extrabold text-gray-900">LOGIN</h2>
+                <p className="mt-2 text-center text-xs sm:text-sm text-gray-600">
+                  Welcome to SIMASET - Sistem Manajemen Aset
+                </p>
+              </div>
+              <form className="space-y-4 sm:space-y-6" onSubmit={handleLogin}>
+                {showSuccess && (
+                  <div className="bg-green-50 border border-green-200 rounded-lg p-3 sm:p-4 mb-2 sm:mb-4">
+                    <div className="flex items-center justify-center">
+                      <FaCheckCircle className="text-green-600 text-lg sm:text-xl mr-2" />
+                      <p className="text-green-800 font-medium text-xs sm:text-sm">
+                        Email berhasil diverifikasi! Silakan login dengan akun Anda.
+                      </p>
+                    </div>
                   </div>
+                )}
+                {error && (
+                  <div className="text-center text-red-600 text-sm">
+                    {error}
+                  </div>
+                )}
+                <div>
+                  <label htmlFor="email" className="text-sm sm:text-base font-bold text-[#4D5E80]">
+                    <div className="flex">
+                      Username <p className="text-red-600 ml-1">*</p>
+                    </div>
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg mt-2 mb-2 focus:outline-none focus:ring-[#39AD1F] focus:border-[#39AD1F] focus:z-10 text-sm"
+                    placeholder="Masukan Email"
+                  />
+                  <label htmlFor="password" className="text-sm sm:text-base font-bold text-[#4D5E80]">
+                    <div className="flex">
+                      Password <p className="text-red-600 ml-1">*</p>
+                    </div>
+                  </label>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    autoComplete="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg mt-2 focus:outline-none focus:ring-[#39AD1F] focus:border-[#39AD1F] focus:z-10 text-sm"
+                    placeholder="Masukan Password"
+                  />
                 </div>
-              )}
-              {error && (
-                <div className="text-center text-red-600">
-                  {error}
+                <div>
+                  <button
+                    type="submit"
+                    disabled={loading}
+                    className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-[#39AD1F] hover:bg-[#2d8518] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#39AD1F] disabled:opacity-50"
+                  >
+                    {loading ? "Logging in..." : "Login"}
+                  </button>
                 </div>
-              )}
-              <div>
-                <label htmlFor="email" className='text-base font-bold text-[#4D5E80]'>
-                  <div className='flex'>Username <p className='text-red-600 ml-1'>*</p></div>
-                </label>
-                <input
-                  id="email"
-                  name="email"
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg mt-2 mb-2 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                  placeholder="Masukan Email"
-                />
-                <label htmlFor="password" className='text-base font-bold text-[#4D5E80]'>
-                  <div className='flex'>Password <p className='text-red-600 ml-1'>*</p></div>
-                </label>
-                <input
-                  id="password"
-                  name="password"
-                  type="password"
-                  autoComplete="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-lg mt-2 focus:outline-none focus:ring-blue-500 focus:border-blue-500 focus:z-10 sm:text-sm"
-                  placeholder="Masukan Password"
-                />
-              </div>
-              <div>
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50"
-                >
-                  {loading ? 'Logging in...' : 'Login'}
-                </button>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         </div>
       </div>

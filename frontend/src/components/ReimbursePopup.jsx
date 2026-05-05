@@ -760,7 +760,7 @@ const ReimbursePopup = ({
                 {(userRole === "Employee" || userRole === "Driver") && (
                   <div className="border border-[#E5E7EB] rounded-lg p-3 bg-[#F9FAFB]">
                     <h3 className="text-sm font-semibold text-gray-800 mb-2 flex items-center">
-                      <FaWallet className="mr-2 text-[#2671D9]" />
+                      <FaWallet className="mr-2 text-[#39AD1F]" />
                       Sumber Dana Reimburse
                     </h3>
                     <div className="space-y-2 text-xs">
@@ -964,7 +964,7 @@ const ReimbursePopup = ({
                   (accountNumber || bankName || accountOwnerName) && (
                   <div className="border border-[#E5E7EB] rounded-lg p-3 bg-blue-50 mb-3">
                     <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center">
-                      <FaMoneyBillWave className="mr-2 text-[#2671D9]" />
+                      <FaMoneyBillWave className="mr-2 text-[#39AD1F]" />
                       Informasi Rekening (Data Sebelumnya)
                     </h3>
                     <div className="space-y-2">
@@ -1006,7 +1006,7 @@ const ReimbursePopup = ({
                 {isPersonalFunding && (
                 <div className="border border-[#E5E7EB] rounded-lg p-3 bg-[#F9FAFB]">
                   <h3 className="text-sm font-semibold text-gray-800 mb-3 flex items-center">
-                    <FaMoneyBillWave className="mr-2 text-[#2671D9]" />
+                    <FaMoneyBillWave className="mr-2 text-[#39AD1F]" />
                     Informasi Rekening
                   </h3>
                   <div className="space-y-3">

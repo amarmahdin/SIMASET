@@ -109,7 +109,7 @@ const DetailPerjalanan = ({ onClose }) => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data perjalanan...</p>
           </div>
         </div>
@@ -148,17 +148,16 @@ const DetailPerjalanan = ({ onClose }) => {
         <div className="flex justify-between items-center p-4 border-b border-[#E5E7E9] border-w-[10px]">
           <div className="">
             <div className="flex">
-              <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
               <h1 className="font-bold text-xl text-[#333333] ml-2">
                 Detail Perjalanan
               </h1>
             </div>
-            <h1 className="text-[#9C9C9C] mt-1">Rekap Perjalanan Pengemudi</h1>
+            <h1 className="text-[#9C9C9C] mt-1 ml-2">Rekap Perjalanan Pengemudi</h1>
           </div>
           <div className="flex space-x-3">
             <button
               onClick={handleBack}
-              className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
+              className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
             >
               <FaArrowLeft className="mr-2" />
               Kembali

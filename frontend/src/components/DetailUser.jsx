@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate, useParams } from "react-router-dom";
 import { FaEdit, FaArrowLeft } from "react-icons/fa";
@@ -61,7 +61,7 @@ const DetailUser = ({ onClose }) => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data pengguna...</p>
           </div>
         </div>
@@ -100,12 +100,11 @@ const DetailUser = ({ onClose }) => {
         <div className="flex justify-between items-center p-4 border-b border-[#E5E7E9] border-w-[10px]">
           <div className="">
             <div className="flex">
-              <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
               <h1 className="font-bold text-xl text-[#333333] ml-2">
                 Detail Pengguna
               </h1>
             </div>
-            <h1 className="text-[#9C9C9C] mt-1">Detail Pengguna</h1>
+            <h1 className="text-[#9C9C9C] mt-1 ml-2">Detail Pengguna</h1>
           </div>
           <div className="flex space-x-3">
             {hasPermission(permissions, 'edit user', role) && (
@@ -119,7 +118,7 @@ const DetailUser = ({ onClose }) => {
             )}
             <button
               onClick={handleBack}
-              className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
+              className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
             >
               <FaArrowLeft className="mr-2" />
               Kembali
@@ -151,7 +150,7 @@ const DetailUser = ({ onClose }) => {
 
             {/* Tab Menu */}
             <div className="border border-gray-200 rounded-md overflow-hidden w-full">
-              <div className="bg-[#2671D9] text-white font-semibold py-3 px-4 cursor-pointer text-center">
+              <div className="bg-[#39AD1F] text-white font-semibold py-3 px-4 cursor-pointer text-center">
                 Biodata
               </div>
             </div>

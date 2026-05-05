@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useSelector } from 'react-redux';
 import { FaMoneyBillWave, FaUpload, FaTrash, FaWallet } from 'react-icons/fa';
@@ -245,8 +245,7 @@ const FinanceAdvance = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Top Up Saldo
             </h1>
           </div>
@@ -467,7 +466,7 @@ const FinanceAdvance = () => {
               type="button"
               onClick={handleTransferDana}
               disabled={transferLoading || !selectedEmployeeId || !transferAmount || transferProofFiles.length === 0}
-              className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
+              className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <FaMoneyBillWave className="mr-2" />
               {transferLoading ? 'Memproses...' : 'Top Up Saldo'}

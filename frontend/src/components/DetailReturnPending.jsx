@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { FaArrowLeft, FaCheck, FaTimes, FaCamera, FaVideo } from "react-icons/fa";
 import Layout from "../pages/Layout";
@@ -233,7 +233,7 @@ const DetailReturnPending = ({ returnData, onClose, onApprove }) => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9] mb-4"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F] mb-4"></div>
             <p className="text-gray-600">Memuat data...</p>
           </div>
         </div>
@@ -263,12 +263,11 @@ const DetailReturnPending = ({ returnData, onClose, onApprove }) => {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 sm:gap-4 p-4 border-b border-[#E5E7E9] border-w-[10px]">
           <div className="flex-1">
             <div className="flex">
-              <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
               <h1 className="font-bold text-xl text-[#333333] ml-2">
                 Detail Return
               </h1>
             </div>
-            <h1 className="text-[#9C9C9C] mt-1">Detail Pengembalian Mobil</h1>
+            <h1 className="text-[#9C9C9C] mt-1 ml-2">Detail Pengembalian Mobil</h1>
           </div>
           <div className="flex flex-wrap gap-2">
             {data.status?.toLowerCase() !== "returned" && (role === "Cars Coordinator" || role === "Superadmin" || role === "Administrator") && (
@@ -287,7 +286,7 @@ const DetailReturnPending = ({ returnData, onClose, onApprove }) => {
             )}
             <button
               onClick={handleBack}
-              className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold text-xs px-3 py-2 rounded focus:outline-none focus:shadow-outline cursor-pointer transition-colors"
+              className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold text-xs px-3 py-2 rounded focus:outline-none focus:shadow-outline cursor-pointer transition-colors"
             >
               <FaArrowLeft className="mr-2" />
               Kembali
@@ -341,7 +340,7 @@ const DetailReturnPending = ({ returnData, onClose, onApprove }) => {
 
             {/* Center: Detail Mobil */}
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+              <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                 Detail Mobil
               </h3>
               <div className="space-y-4">
@@ -456,7 +455,7 @@ const DetailReturnPending = ({ returnData, onClose, onApprove }) => {
 
             {/* Right: Detail Peminjaman */}
             <div className="flex-1">
-              <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+              <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                 Detail Peminjaman
               </h3>
               <div className="space-y-4">
@@ -560,7 +559,7 @@ const DetailReturnPending = ({ returnData, onClose, onApprove }) => {
 
           {/* Return Data Section - Combined Card */}
           <div className="bg-white border border-gray-200 rounded-lg shadow-sm p-4 sm:p-6">
-            <h3 className="text-base font-semibold text-[#1F5AAD] mb-4 pb-2 border-b border-gray-200">
+            <h3 className="text-base font-semibold text-[#2d8518] mb-4 pb-2 border-b border-gray-200">
               Data Return
             </h3>
 

@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useMemo, useRef } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useParams, useNavigate, useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -453,7 +453,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
       {loading ? (
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data jabatan...</p>
           </div>
         </div>
@@ -463,17 +463,16 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
           <div className="flex justify-between items-center p-4 border-b border-[#E5E7E9] border-w-[10px]">
             <div className="">
               <div className="flex">
-                <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
                 <h1 className="font-bold text-xl text-[#333333] ml-2">
                   Detail Jabatan
                 </h1>
               </div>
-              <h1 className="text-[#9C9C9C] mt-1">Detail Data Jabatan</h1>
+              <h1 className="text-[#9C9C9C] mt-1 ml-2">Detail Data Jabatan</h1>
             </div>
             <div className="flex space-x-3">
               <button
                 onClick={handleBack}
-                className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
+                className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-2 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer"
               >
                 <FaArrowLeft className="mr-2" />
                 Kembali
@@ -526,7 +525,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                           placeholder="Cari pengguna..."
                           value={searchQuery}
                           onChange={handleSearchChange}
-                          className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                          className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
                         />
                       </div>
                     </div>
@@ -534,7 +533,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
 
                   {usersLoading ? (
                     <div className="text-center py-4">
-                      <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-[#2671D9]"></div>
+                      <div className="inline-block animate-spin rounded-full h-6 w-6 border-b-2 border-[#39AD1F]"></div>
                       <p className="mt-2 text-gray-600 text-sm">
                         Memuat data pengguna...
                       </p>
@@ -636,7 +635,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                               <button
                                 type="button"
                                 onClick={handleToggleDropdown}
-                                className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                                className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                               >
                                 {itemsPerPage}
                                 <svg
@@ -670,9 +669,9 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                                       onClick={() =>
                                         handleItemsPerPageChange(option)
                                       }
-                                      className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                                      className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                                         option === itemsPerPage
-                                          ? "bg-[#2671D9] text-white"
+                                          ? "bg-[#39AD1F] text-white"
                                           : ""
                                       }`}
                                     >
@@ -707,7 +706,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                                     onClick={() => handlePageChange(i + 1)}
                                     className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                       currentPage === i + 1
-                                        ? "z-10 rounded-md bg-[#2671D9] text-white"
+                                        ? "z-10 rounded-md bg-[#39AD1F] text-white"
                                         : "text-gray-500 hover:bg-gray-50"
                                     }`}
                                   >
@@ -726,7 +725,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                                           }
                                           className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                             currentPage === i + 1
-                                              ? "z-10 bg-[#2671D9] text-white"
+                                              ? "z-10 bg-[#39AD1F] text-white"
                                               : "text-gray-500 hover:bg-gray-50"
                                           }`}
                                         >
@@ -766,7 +765,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                                             }
                                             className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                               currentPage === page
-                                                ? "z-10 bg-[#2671D9] text-white"
+                                                ? "z-10 bg-[#39AD1F] text-white"
                                                 : "text-gray-500 hover:bg-gray-50"
                                             }`}
                                           >
@@ -796,7 +795,7 @@ const DetailJabatan = ({ roleId: propRoleId, onClose }) => {
                                             }
                                             className={`relative inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                               currentPage === page
-                                                ? "z-10 bg-[#2671D9] text-white"
+                                                ? "z-10 bg-[#39AD1F] text-white"
                                                 : "text-gray-500 hover:bg-gray-50"
                                             }`}
                                           >

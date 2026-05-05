@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate } from "react-router-dom";
 import { FaArrowLeft, FaUndo, FaUpload, FaImage, FaTimes, FaCheckCircle } from "react-icons/fa";
@@ -137,8 +137,7 @@ const DriverReturnCar = () => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Return Mobil
             </h1>
           </div>
@@ -147,7 +146,7 @@ const DriverReturnCar = () => {
               <div className="text-red-500 mb-4">{error}</div>
               <button
                 onClick={handleBack}
-                className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-4 text-sm rounded focus:outline-none focus:shadow-outline cursor-pointer mx-auto"
+                className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-4 text-sm rounded focus:outline-none focus:shadow-outline cursor-pointer mx-auto"
               >
                 <FaArrowLeft className="mr-2" />
                 Kembali ke Dashboard
@@ -167,8 +166,7 @@ const DriverReturnCar = () => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex">
-          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Return Mobil
           </h1>
         </div>

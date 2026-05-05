@@ -1,4 +1,4 @@
-﻿import React, {
+import React, {
   useState,
   useEffect,
   useMemo,
@@ -361,8 +361,7 @@ const RiwayatPengajuan = () => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex">
-          <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+          <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
             Riwayat Pengajuan
           </h1>
         </div>
@@ -382,15 +381,15 @@ const RiwayatPengajuan = () => {
                   placeholder="Cari pengajuan..."
                   value={searchQuery}
                   onChange={handleSearchChange}
-                  className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                  className="w-full sm:w-[200px] max-w-md pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
                 />
               </div>
               <div className="relative" ref={filterDropdownRef}>
                 <button
                   onClick={handleToggleFilterDropdown}
-                  className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent bg-white w-full sm:w-auto"
+                  className="text-sm flex items-center px-3 py-[9px] border cursor-pointer border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent bg-white w-full sm:w-auto"
                 >
-                  <FaFilter className="mr-1 text-[#2671D9] text-sm" />
+                  <FaFilter className="mr-1 text-[#39AD1F] text-sm" />
                   {statusFilter === "Semua" ? "Filter" : statusFilter}
                 </button>
                 {isFilterDropdownOpen && (
@@ -400,9 +399,9 @@ const RiwayatPengajuan = () => {
                         <button
                           key={option}
                           onClick={() => handleStatusFilterChange(option)}
-                          className={`w-full text-left px-2 py-2 text-sm hover:bg-[#2671D9] hover:text-white ${
+                          className={`w-full text-left px-2 py-2 text-sm hover:bg-[#39AD1F] hover:text-white ${
                             option === statusFilter
-                              ? "bg-[#2671D9] text-white"
+                              ? "bg-[#39AD1F] text-white"
                               : "text-gray-700"
                           }`}
                         >
@@ -418,7 +417,7 @@ const RiwayatPengajuan = () => {
 
           {loading && (
             <div className="text-center py-8">
-              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+              <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
               <p className="mt-2 text-gray-600">Memuat data...</p>
             </div>
           )}
@@ -443,7 +442,7 @@ const RiwayatPengajuan = () => {
                           NO
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -455,7 +454,7 @@ const RiwayatPengajuan = () => {
                           PEMINJAMAN
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -467,7 +466,7 @@ const RiwayatPengajuan = () => {
                           NOMOR POLISI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -479,7 +478,7 @@ const RiwayatPengajuan = () => {
                           RENCANA PINJAM
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -491,7 +490,7 @@ const RiwayatPengajuan = () => {
                           RENCANA KEMBALI
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -503,7 +502,7 @@ const RiwayatPengajuan = () => {
                           STATUS
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -702,7 +701,7 @@ const RiwayatPengajuan = () => {
                       <button
                         type="button"
                         onClick={handleToggleDropdown}
-                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#2671D9] bg-white flex items-center justify-between min-w-[10px]"
+                        className="cursor-pointer px-2 py-1 border border-[#E5E7E9] rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-[#39AD1F] bg-white flex items-center justify-between min-w-[10px]"
                       >
                         {itemsPerPage}
                         <svg
@@ -734,9 +733,9 @@ const RiwayatPengajuan = () => {
                               key={option}
                               type="button"
                               onClick={() => handleItemsPerPageChange(option)}
-                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#2671D9] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
+                              className={`w-full px-3 py-2 text-sm text-gray-700 hover:bg-[#39AD1F] hover:text-white border-b border-[#E5E7E9] last:border-b-0 ${
                                 option === itemsPerPage
-                                  ? "bg-[#2671D9] text-white"
+                                  ? "bg-[#39AD1F] text-white"
                                   : ""
                               }`}
                             >
@@ -770,7 +769,7 @@ const RiwayatPengajuan = () => {
                           onClick={() => handlePageChange(i + 1)}
                           className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                             currentPage === i + 1
-                              ? "z-10 rounded-md bg-[#2671D9] text-white"
+                              ? "z-10 rounded-md bg-[#39AD1F] text-white"
                               : "text-gray-500 hover:bg-gray-50"
                           }`}
                         >
@@ -787,7 +786,7 @@ const RiwayatPengajuan = () => {
                                 onClick={() => handlePageChange(i + 1)}
                                 className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                   currentPage === i + 1
-                                    ? "z-10 bg-[#2671D9] text-white"
+                                    ? "z-10 bg-[#39AD1F] text-white"
                                     : "text-gray-500 hover:bg-gray-50"
                                 }`}
                               >
@@ -823,7 +822,7 @@ const RiwayatPengajuan = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >
@@ -851,7 +850,7 @@ const RiwayatPengajuan = () => {
                                   onClick={() => handlePageChange(page)}
                                   className={`hidden sm:inline-flex items-center px-2 py-1 text-sm font-medium cursor-pointer ${
                                     currentPage === page
-                                      ? "z-10 bg-[#2671D9] text-white"
+                                      ? "z-10 bg-[#39AD1F] text-white"
                                       : "text-gray-500 hover:bg-gray-50"
                                   }`}
                                 >

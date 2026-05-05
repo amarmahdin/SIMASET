@@ -587,7 +587,7 @@ const DetailReimburse = () => {
       ) : !roleLoaded || loading ? (
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data reimburse...</p>
           </div>
         </div>
@@ -609,12 +609,11 @@ const DetailReimburse = () => {
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-4 border-b border-[#E5E7E9] border-w-[10px] gap-4">
             <div className="flex-1">
               <div className="flex">
-                <div className="w-[6px] h-[28px] bg-[#1F5AAD]"></div>
                 <h1 className="font-bold text-xl text-[#333333] ml-2">
                   Detail Reimburse
                 </h1>
               </div>
-              <h1 className="text-[#9C9C9C] mt-1">
+              <h1 className="text-[#9C9C9C] mt-1 ml-2">
                 Detail Pengajuan Reimburse
               </h1>
             </div>
@@ -644,7 +643,7 @@ const DetailReimburse = () => {
               )}
               <button
                 onClick={handleBack}
-                className="flex items-center bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-bold py-2 px-3 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer transition-colors"
+                className="flex items-center bg-[#39AD1F] hover:bg-[#2d8518] text-white font-bold py-2 px-3 text-xs rounded focus:outline-none focus:shadow-outline cursor-pointer transition-colors"
               >
                 <FaArrowLeft className="mr-2" />
                 Kembali
@@ -660,7 +659,7 @@ const DetailReimburse = () => {
               <div className="flex flex-col space-y-6">
                 {/* Receipt Photos Section */}
                 <div className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
-                  <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4 flex items-center">
+                  <h3 className="text-lg font-semibold text-[#2d8518] mb-4 flex items-center">
                     <svg
                       className="w-5 h-5 mr-2"
                       fill="none"
@@ -759,7 +758,7 @@ const DetailReimburse = () => {
 
                 {/* Fuel Photos Section */}
                 <div className="bg-white rounded-lg border border-gray-200 p-4 shadow-sm">
-                  <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4 flex items-center">
+                  <h3 className="text-lg font-semibold text-[#2d8518] mb-4 flex items-center">
                     <svg
                       className="w-5 h-5 mr-2"
                       fill="none"
@@ -866,7 +865,7 @@ const DetailReimburse = () => {
               {/* Right: Detail Reimburse */}
               <div className="flex-1">
                 <div className="bg-white rounded-lg border border-gray-200 p-4 sm:p-6 shadow-sm">
-                  <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4 flex items-center">
+                  <h3 className="text-lg font-semibold text-[#2d8518] mb-4 flex items-center">
                     <svg
                       className="w-5 h-5 mr-2"
                       fill="none"
@@ -1276,7 +1275,7 @@ const DetailReimburse = () => {
             {isFinanceRole &&
               reimburseData.status?.toLowerCase() === "pending" && (
                 <div className="mt-6 bg-blue-50 border border-blue-200 rounded-lg p-4 sm:p-6 shadow-sm">
-                  <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4 flex items-center">
+                  <h3 className="text-lg font-semibold text-[#2d8518] mb-4 flex items-center">
                     <FaCheckCircle className="mr-2 text-blue-600 flex-shrink-0" />
                     Pengaturan Persetujuan Reimburse
                   </h3>
@@ -1376,7 +1375,7 @@ const DetailReimburse = () => {
                   {/* Transfer Proof Upload Section - only for personal source */}
                   {isPersonalSource && (
                     <div className="mt-6">
-                      <h3 className="text-lg font-semibold text-[#1F5AAD] mb-4">
+                      <h3 className="text-lg font-semibold text-[#2d8518] mb-4">
                         Upload Bukti Transfer
                       </h3>
                       <div className="border-2 border-dashed border-gray-300 rounded-lg p-4 sm:p-6">

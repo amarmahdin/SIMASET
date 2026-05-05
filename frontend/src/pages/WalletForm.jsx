@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { apiUrl, API_BASE } from "../utils/apiBase";
 import { useNavigate } from "react-router-dom";
 import { FaSave, FaUpload, FaTrash, FaFileAlt, FaImage } from "react-icons/fa";
@@ -221,7 +221,7 @@ const WalletForm = () => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat informasi wallet...</p>
           </div>
         </div>
@@ -238,7 +238,7 @@ const WalletForm = () => {
           </div>
           <button
             onClick={() => navigate("/wallet/history")}
-            className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white font-semibold px-4 py-2 rounded"
+            className="bg-[#39AD1F] hover:bg-[#2d8518] text-white font-semibold px-4 py-2 rounded"
           >
             Kembali ke Riwayat
           </button>
@@ -252,8 +252,7 @@ const WalletForm = () => {
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className="flex items-center">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Penggunaan Saldo Kas / Advance
             </h1>
           </div>
@@ -282,7 +281,7 @@ const WalletForm = () => {
               <select
                 value={sourceType}
                 onChange={(e) => setSourceType(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent cursor-pointer"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent cursor-pointer"
                 required
               >
                 <option value="company_wallet">
@@ -310,7 +309,7 @@ const WalletForm = () => {
                   onBlur={() =>
                     setAmountInput(formattedAmount.replace(/\./g, ""))
                   }
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
                   placeholder="Contoh: 100.000"
                   required
                 />
@@ -337,7 +336,7 @@ const WalletForm = () => {
                 type="text"
                 value={category}
                 onChange={(e) => setCategory(e.target.value)}
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent"
                 placeholder="Contoh: ATK, Konsumsi, Transportasi"
                 required
               />
@@ -351,7 +350,7 @@ const WalletForm = () => {
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
                 rows="3"
-                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#2671D9] focus:border-transparent resize-none"
+                className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-[#39AD1F] focus:border-transparent resize-none"
                 placeholder="Contoh: Pembelian ATK untuk kantor"
                 required
               />
@@ -487,7 +486,7 @@ const WalletForm = () => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center disabled:bg-gray-400 disabled:cursor-not-allowed"
+                className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center disabled:bg-gray-400 disabled:cursor-not-allowed"
               >
                 <FaSave className="mr-2" />
                 {submitting ? "Menyimpan..." : "Simpan"}

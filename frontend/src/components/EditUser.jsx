@@ -193,7 +193,7 @@ const EditUser = ({ onClose }) => {
       <Layout>
         <div className="bg-white rounded-[8px] min-h-screen p-6">
           <div className="text-center py-8">
-            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#2671D9]"></div>
+            <div className="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-[#39AD1F]"></div>
             <p className="mt-2 text-gray-600">Memuat data pengguna...</p>
           </div>
         </div>
@@ -217,8 +217,7 @@ const EditUser = ({ onClose }) => {
     <Layout>
       <div className="bg-white rounded-[8px] min-h-screen">
         <div className='flex'>
-          <div className='ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]'></div>
-          <h1 className='mt-5 font-bold text-xl text-[#333333] ml-1'>Edit Pengguna</h1>
+          <h1 className='mt-5 font-bold text-xl text-[#333333] ml-4'>Edit Pengguna</h1>
         </div>
         <h1 className='text-[#9C9C9C] ml-4 mt-1'>Edit Data Pengguna</h1>
         <form onSubmit={handleSubmit}>
@@ -399,7 +398,7 @@ const EditUser = ({ onClose }) => {
         <div className="flex justify-end space-x-4 p-4 sm:p-6 border-t border-gray-200">
           <button
             type="submit"
-            className="bg-[#2671D9] hover:bg-[#1F5AAD] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center"
+            className="bg-[#39AD1F] hover:bg-[#2d8518] text-white text-sm font-semibold px-4 py-2 cursor-pointer rounded-lg flex items-center justify-center"
           >
             <FaSave className="mr-2" />
             Simpan

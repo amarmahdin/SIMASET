@@ -1536,8 +1536,7 @@ const DashboardPengemudi = () => {
         {/* Header */}
         <div className="mb-6">
           <div className="flex">
-            <div className="ml-4 mt-5 w-[6px] h-[28px] bg-[#1F5AAD]"></div>
-            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-1">
+            <h1 className="mt-5 font-bold text-xl text-[#333333] ml-4">
               Dashboard
             </h1>
           </div>
@@ -1545,7 +1544,7 @@ const DashboardPengemudi = () => {
         </div>
 
         {/* Status Card */}
-        <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg p-6 text-white mb-6 ml-4 mr-4">
+        <div className="bg-gradient-to-r from-[#39AD1F] to-[#2d8518] rounded-lg p-6 text-white mb-6 ml-4 mr-4">
           <div className="flex items-center justify-between">
             <div className="flex gap-3 items-stretch">
               <div className="flex items-center">
@@ -1554,9 +1553,9 @@ const DashboardPengemudi = () => {
                   style={{ fontSize: "3rem", lineHeight: "1" }}
                 />
               </div>
-              <div className="flex flex-col justify-center">
-                <h2 className="text-xl font-semibold mb-2">Status Driver</h2>
-                <div className="flex items-center flex-wrap gap-x-3 gap-y-1">
+                <div className="flex flex-col justify-center">
+                  <h2 className="text-xl font-semibold mb-2">Status Driver</h2>
+                  <div className="flex items-center flex-wrap gap-x-3 gap-y-1">
                   <span
                     className={`px-3 py-1 rounded-full text-xs sm:text-sm font-medium ${
                       driverStats.status?.toLowerCase() === "available"
@@ -1572,13 +1571,13 @@ const DashboardPengemudi = () => {
                   >
                     {getDriverStatusText(driverStats.status)}
                   </span>
-                  <span className="text-blue-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
+                  <span className="text-green-100 text-xs sm:text-sm whitespace-nowrap leading-tight">
                     Terakhir update: {new Date().toLocaleTimeString()}
                   </span>
                 </div>
               </div>
             </div>
-            <FaCar className="text-4xl text-blue-200" />
+            <FaCar className="text-4xl text-green-200" />
           </div>
         </div>
 
@@ -1597,7 +1596,7 @@ const DashboardPengemudi = () => {
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setShowAdvanceModal(true)}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-600 rounded-lg hover:bg-blue-700 transition-colors shadow-sm cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#39AD1F] rounded-lg hover:bg-[#2d8518] transition-colors shadow-sm cursor-pointer"
                 >
                   <FaPlus className="text-[10px]" />
                   <span>Ajukan Advance</span>
@@ -1616,7 +1615,7 @@ const DashboardPengemudi = () => {
                 </button>
                 <button
                   onClick={() => navigate("/wallet/expense/new")}
-                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#2671D9] rounded-lg hover:bg-[#1F5AAD] transition-colors shadow-sm cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-[#39AD1F] rounded-lg hover:bg-[#2d8518] transition-colors shadow-sm cursor-pointer"
                 >
                   <FaPlus className="text-[10px]" />
                   <span>Penggunaan Saldo</span>
@@ -1803,7 +1802,7 @@ const DashboardPengemudi = () => {
             <h3 className="text-lg font-semibold text-gray-800 mb-4">
               Perjalanan Saat Ini
             </h3>
-            <div className="bg-blue-50 rounded-lg p-4">
+            <div className="bg-green-50 rounded-lg p-4">
               <div className="flex items-center justify-between mb-4">
                 <div>
                   <h4 className="font-medium text-gray-800">
@@ -1828,13 +1827,13 @@ const DashboardPengemudi = () => {
                 </div>
                 <div className="w-full bg-gray-200 rounded-full h-2">
                   <div
-                    className="bg-blue-600 h-2 rounded-full transition-all duration-300"
+                    className="bg-[#39AD1F] h-2 rounded-full transition-all duration-300"
                     style={{ width: `${currentTrip.progress}%` }}
                   ></div>
                 </div>
               </div>
               <div className="flex space-x-2 mt-4">
-                <button className="flex items-center space-x-1 bg-blue-600 text-white px-2 py-2 rounded text-xs hover:bg-blue-700 cursor-pointer">
+                <button className="flex items-center space-x-1 bg-[#39AD1F] text-white px-2 py-2 rounded text-xs hover:bg-[#2d8518] cursor-pointer">
                   <FaMapMarkerAlt className="text-xs" />
                   <span>Track GPS</span>
                 </button>
@@ -1906,7 +1905,7 @@ const DashboardPengemudi = () => {
                         className="flex items-center hover:text-gray-700 cursor-pointer select-none"
                       >
                         NO
-                        <FaSort className="ml-1" style={{ color: "#93B8EC" }} />
+                        <FaSort className="ml-1" style={{ color: "#39AD1F" }} />
                       </button>
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -1915,7 +1914,7 @@ const DashboardPengemudi = () => {
                         className="flex items-center hover:text-gray-700 cursor-pointer"
                       >
                         PEMINJAMAN
-                        <FaSort className="ml-1" style={{ color: "#93B8EC" }} />
+                        <FaSort className="ml-1" style={{ color: "#39AD1F" }} />
                       </button>
                     </th>
                     {(role === "Superadmin" ||
@@ -1929,7 +1928,7 @@ const DashboardPengemudi = () => {
                           DRIVER
                           <FaSort
                             className="ml-1"
-                            style={{ color: "#93B8EC" }}
+                            style={{ color: "#39AD1F" }}
                           />
                         </button>
                       </th>
@@ -1940,7 +1939,7 @@ const DashboardPengemudi = () => {
                         className="flex items-center hover:text-gray-700 cursor-pointer"
                       >
                         NOMOR POLISI
-                        <FaSort className="ml-1" style={{ color: "#93B8EC" }} />
+                        <FaSort className="ml-1" style={{ color: "#39AD1F" }} />
                       </button>
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -1949,7 +1948,7 @@ const DashboardPengemudi = () => {
                         className="flex items-center hover:text-gray-700 cursor-pointer"
                       >
                         RENCANA PINJAM
-                        <FaSort className="ml-1" style={{ color: "#93B8EC" }} />
+                        <FaSort className="ml-1" style={{ color: "#39AD1F" }} />
                       </button>
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -1958,7 +1957,7 @@ const DashboardPengemudi = () => {
                         className="flex items-center hover:text-gray-700 cursor-pointer"
                       >
                         RENCANA KEMBALI
-                        <FaSort className="ml-1" style={{ color: "#93B8EC" }} />
+                        <FaSort className="ml-1" style={{ color: "#39AD1F" }} />
                       </button>
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -1967,7 +1966,7 @@ const DashboardPengemudi = () => {
                         className="flex items-center hover:text-gray-700 cursor-pointer"
                       >
                         STATUS
-                        <FaSort className="ml-1" style={{ color: "#93B8EC" }} />
+                        <FaSort className="ml-1" style={{ color: "#39AD1F" }} />
                       </button>
                     </th>
                     <th className="py-3 px-4 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
